@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCOIN Chain &amp; QExchange — Post-Quantum Layer-1 &amp; Universal QUSDT Exchange</title>
+  <meta name="description" content="Official launch site for QCOIN Chain v2.4.0 and QExchange v2.8.0 — $0.00 Proton zero-gas transfers, 0.4s finality, ML-DSA-65 post-quantum security, ZK-Privacy Shield, and 544+ universal QUSDT Spot &amp; Futures pairs." />
+  <meta name="theme-color" content="#07090d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23e8b954'/%3E%3Ccircle cx='17.5' cy='17.5' r='8.5' fill='none' stroke='%2307090d' stroke-width='3.2'/%3E%3Cpath d='M21 21L27 27' stroke='%2307090d' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-gold"></div>
+    <div class="glow glow-emerald"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="QCOIN Chain and QExchange Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#qGrad)"/>
+            <circle cx="17.5" cy="17.5" r="8.5" stroke="#07090d" stroke-width="3.2"/>
+            <path d="M21 21L27 27" stroke="#07090d" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="17.5" cy="17.5" r="2.6" fill="#07090d"/>
+            <defs>
+              <linearGradient id="qGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f7d57a"/>
+                <stop offset="0.55" stop-color="#d9a441"/>
+                <stop offset="1" stop-color="#9b6d1f"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>QCOIN</strong>
+          <small>CHAIN &amp; QEXCHANGE</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#compare">Compare</a>
+        <a href="#whitepaper">Whitepaper</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#downloads">Apps</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="https://qchain-node.onrender.com" target="_blank" rel="noopener noreferrer">QChain Wallet</a>
+        <a class="btn btn-primary btn-sm" href="https://qexchange.onrender.com" target="_blank" rel="noopener noreferrer">Launch QExchange</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#architecture" class="drawer-link">5-Pillar Architecture</a>
+        <a href="#tokenomics" class="drawer-link">Tokenomics &amp; Calculator</a>
+        <a href="#compare" class="drawer-link">Fee &amp; Feature Matrix</a>
+        <a href="#whitepaper" class="drawer-link">Official Whitepaper v2.0</a>
+        <a href="#roadmap" class="drawer-link">2026–2027 Roadmap</a>
+        <a href="#downloads" class="drawer-link">App Showcase &amp; Downloads</a>
+        <a href="#faq" class="drawer-link">FAQ</a>
+        <div class="drawer-cta">
+          <a class="btn btn-primary btn-full" href="https://qexchange.onrender.com" target="_blank" rel="noopener noreferrer">Launch QExchange Web App</a>
+          <a class="btn btn-outline btn-full" href="https://qchain-node.onrender.com" target="_blank" rel="noopener noreferrer">Open QChain Explorer &amp; Wallet</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Flagship Hero & Live Ecosystem Telemetry -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>MAINNET LIVE &bull; QCOIN CHAIN v2.4.0 &amp; QEXCHANGE v2.8.0</span>
+            </div>
+
+            <h1>QCOIN Chain &amp; QExchange &mdash; The All-in-One <span class="text-gold">Post-Quantum Layer-1</span> &amp; Universal <span class="text-gold">QUSDT</span> Exchange</h1>
+
+            <p class="hero-sub">
+              Trade 544+ Spot &amp; Perpetual Futures pairs settled universally in 1:1 demand-driven <strong>QUSDT</strong>, move 11 native assets across <strong>@username</strong> wallets with <strong>$0.00 Proton gas</strong> in <strong>0.4 seconds</strong>, and protect every signature with NIST <strong>ML-DSA-65</strong> post-quantum cryptography and ZK-Privacy Shield.
+            </p>
+
+            <div class="stat-pills" role="list" aria-label="Key Network Metrics">
+              <div class="pill" role="listitem"><strong>$0.00</strong><span>Proton Gas</span></div>
+              <div class="pill" role="listitem"><strong>0.4s</strong><span>Finality</span></div>
+              <div class="pill" role="listitem"><strong>ML-DSA-65</strong><span>Post-Quantum</span></div>
+              <div class="pill" role="listitem"><strong>544+</strong><span>QUSDT Spot &amp; Futures</span></div>
+              <div class="pill" role="listitem"><strong>11</strong><span>Native Coins</span></div>
+            </div>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="https://qexchange.onrender.com" target="_blank" rel="noopener noreferrer">
+                Launch QExchange Web App
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn-outline btn-lg" href="https://qchain-node.onrender.com" target="_blank" rel="noopener noreferrer">
+                Open QChain Explorer &amp; Wallet
+              </a>
+              <div class="hero-sub-links">
+                <a href="#whitepaper" class="text-link">Read Whitepaper v2.0 &darr;</a>
+                <span class="dot-sep" aria-hidden="true">&bull;</span>
+                <a href="#downloads" class="text-link">Download Android Apps &darr;</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="telemetry-card">
+              <div class="telemetry-head">
+                <span class="telemetry-title">Live Ecosystem Telemetry</span>
+                <span class="badge badge-live">OPERATIONAL</span>
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="metric-box">
+                  <span class="metric-label">Mainnet Block Height</span>
+                  <strong class="metric-val" id="liveBlockHeight">#4,812,940</strong>
+                  <span class="metric-sub">0.4s PoS-PQ Finality</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Network Throughput</span>
+                  <strong class="metric-val" id="liveTps">18,420 TPS</strong>
+                  <span class="metric-sub">Peak Capacity: 100K TPS</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">QUSDT Peg &amp; Backing</span>
+                  <strong class="metric-val text-emerald">$1.0000</strong>
+                  <span class="metric-sub">100% 1:1 Elastic Reserve</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">Verified Trader Bonus</span>
+                  <strong class="metric-val text-gold">500 QUSDT</strong>
+                  <span class="metric-sub">Spot &amp; Futures Ready</span>
+                </div>
+              </div>
+
+              <div class="hero-preview-frame">
+                <img src="./assets/qexchange-qusdt-markets.png" alt="QExchange v2.8.0 Universal QUSDT Markets Interface" loading="eager" />
+                <div class="preview-caption">
+                  <span>QExchange v2.8.0 &bull; Universal QUSDT Orderbook &amp; AI Signals</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 5-Pillar All-in-One Architecture -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">ALL-IN-ONE ARCHITECTURE</span>
+          <h2>Five Institutional Pillars, One Unified Chain</h2>
+          <p>QCOIN Chain v2.4.0 merges DeFi liquidity, tokenized real-world assets, zero-gas human payments, AI GPU compute, and post-quantum privacy directly at Layer-1.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 17l6-6 4 4 6-8"/>
+                <path d="M16 7h4v4"/>
+              </svg>
+            </div>
+            <div class="pillar-tag">PILLAR 01</div>
+            <h3>DeFi AMM &amp; Yield Pools</h3>
+            <p>Zero-gas instant AMM swaps across <strong>QCOIN</strong>, <strong>QCN</strong>, <strong>QUSDT</strong>, <strong>qBTC</strong>, and <strong>qETH</strong> with deep concentrated pools earning 18%&ndash;42% APR and 1-tap harvest.</p>
+            <ul class="pillar-list">
+              <li>0.00 QCN swap execution in Proton Mode</li>
+              <li>Cross-Chain Quantum Bridge (BSC, ETH, SOL, ARB)</li>
+              <li>Launchpad IDOs &amp; QCOIN-weighted DAO Governance</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                <path d="M9 21v-6h6v6"/>
+              </svg>
+            </div>
+            <div class="pillar-tag">PILLAR 02</div>
+            <h3>RWA Vault (Gold, T-Bills &amp; Real Estate)</h3>
+            <p>Fractional on-chain access to institutional real-world assets with 24/7 liquidity, transparent reserves, and automated yield distribution directly into your QChain wallet.</p>
+            <ul class="pillar-list">
+              <li><strong>qXAU</strong> Tokenized Gold &amp; <strong>qTBILL</strong> US Treasuries (5.25% APY)</li>
+              <li><strong>qPROP</strong> Dubai &amp; London Real Estate (8.90% APY)</li>
+              <li><strong>qIPO</strong> Pre-IPO Tech Basket with instant QUSDT redeem</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+              </svg>
+            </div>
+            <div class="pillar-tag">PILLAR 03</div>
+            <h3>Proton Zero-Gas @username Pay</h3>
+            <p>Send any of the 11 native QChain coins to a human-readable <strong>@username</strong> or <code>qcn1...</code> address with <strong>$0.00 gas</strong>, verified KYC badges, and scannable Merchant QR codes.</p>
+            <ul class="pillar-list">
+              <li>No separate gas token needed for new wallets</li>
+              <li>1-tap QExchange &harr; QChain Instant Sync ($0 fee)</li>
+              <li>Shareable <code>qchain://pay</code> instant settlement links</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="4" width="16" height="16" rx="3"/>
+                <path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>
+              </svg>
+            </div>
+            <div class="pillar-tag">PILLAR 04</div>
+            <h3>AI Compute &amp; Autonomous Agents</h3>
+            <p>Stake into decentralized GPU compute clusters earning 24%&ndash;31% APY and deploy autonomous on-chain AI agents for arbitrage, RWA auto-compounding, and trade signals.</p>
+            <ul class="pillar-list">
+              <li>1-Tap AI Trade Signals (Entry, TP &amp; SL) on QExchange</li>
+              <li>Live Spot/Futures Grid &amp; Smart DCA Algo Bots</li>
+              <li>Interactive QCOIN AI Copilot &amp; Risk Guard</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card pillar-card-wide">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="pillar-tag">PILLAR 05 &bull; QUANTUM-PROOF &amp; PRIVATE</div>
+            <h3>Post-Quantum ML-DSA-65 + ZK-Privacy Shield</h3>
+            <p>Future-proof your treasury against quantum attacks with NIST-standardized <strong>ML-DSA-65</strong> (Dilithium) signatures and <strong>ML-KEM-768</strong> (Kyber) encryption, paired with confidential <strong>ZK-STARK</strong> shielded transfers, Multi-Sig team vaults (2-of-3 / 3-of-5), Cold-Vault cooldowns, and Social Recovery Guardians.</p>
+            <div class="pillar-badges">
+              <span>NIST ML-DSA-65</span>
+              <span>ZK-STARK Shielded Pool</span>
+              <span>Selective Compliance View Keys</span>
+              <span>Smart Contract Studio (0 Gas Deploy)</span>
+              <span>Multi-Sig &amp; Cold-Vault</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Tokenomics & Staking Yield Calculator -->
+    <section class="section section-alt" id="tokenomics">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">TRI-TOKEN ECONOMY</span>
+          <h2>Interactive Tokenomics &amp; Yield Estimator</h2>
+          <p>Three purpose-built assets power the QCOIN ecosystem: fixed-supply utility (<strong>QCOIN</strong>), L1 consensus &amp; mining (<strong>QCN</strong>), and our 1:1 demand-driven universal settlement coin (<strong>QUSDT</strong>).</p>
+        </div>
+
+        <div class="tokenomics-layout">
+          <!-- Left: Token Switcher + SVG Donut & Bar Chart -->
+          <div class="panel">
+            <div class="tab-bar" role="tablist" aria-label="Tokenomics Asset Selector">
+              <button class="tab-btn active" role="tab" aria-selected="true" data-token="QCOIN" type="button">
+                <strong>QCOIN</strong>
+                <small>100M Fixed Supply</small>
+              </button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-token="QCN" type="button">
+                <strong>QCN</strong>
+                <small>21M Fixed Supply</small>
+              </button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-token="QUSDT" type="button">
+                <strong>QUSDT</strong>
+                <small>1:1 Elastic Reserve</small>
+              </button>
+            </div>
+
+            <div class="token-summary" id="tokenSummary">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="charts-grid">
+              <div class="donut-wrap">
+                <svg id="tokenDonutSvg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Token Allocation Donut Chart"></svg>
+              </div>
+              <div class="bars-wrap" id="tokenBars">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Staking & Yield Estimator -->
+          <div class="panel calc-panel">
+            <div class="panel-header">
+              <span class="section-kicker">ILLUSTRATIVE SIMULATOR</span>
+              <h3>Illustrative Ecosystem Participation Simulator</h3>
+              <p>Explore hypothetical ecosystem participation scenarios for Easy Earn, QChain Validator and AI GPU pools. Illustrative only &mdash; not financial advice, and not a promise or guarantee of any return.</p>
+            </div>
+
+            <div class="calc-group">
+              <label for="calcAsset">Select Pool / Asset</label>
+              <select id="calcAsset" class="calc-select">
+                <option value="QCOIN" data-apr="24.0">QCOIN Staking &amp; Easy Earn — 24.0% APR</option>
+                <option value="QCN" data-apr="21.5">QCN Validator Delegation — 21.5% APR</option>
+                <option value="QUSDT" data-apr="14.5">QUSDT Flexible Easy Earn — 14.5% APR</option>
+                <option value="AIGPU" data-apr="31.0">AI GPU Compute Cluster — 31.0% APY</option>
+                <option value="RWA" data-apr="8.9">RWA Real Estate Vault (qPROP) — 8.9% APY</option>
+              </select>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-label-row">
+                <label for="calcAmount">Deposit Value (QUSDT Equivalent)</label>
+                <strong class="text-gold" id="calcAmountDisplay">$5,000 QUSDT</strong>
+              </div>
+              <input type="range" id="calcAmount" min="100" max="250000" step="100" value="5000" />
+              <div class="range-marks">
+                <span>$100</span>
+                <span>$50K</span>
+                <span>$125K</span>
+                <span>$250K</span>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-sub-label">Duration</span>
+              <div class="duration-pills" id="durationPills" role="group" aria-label="Staking Duration">
+                <button type="button" class="dur-btn" data-days="30">30 Days</button>
+                <button type="button" class="dur-btn" data-days="90">90 Days</button>
+                <button type="button" class="dur-btn" data-days="180">180 Days</button>
+                <button type="button" class="dur-btn active" data-days="365">1 Year</button>
+              </div>
+            </div>
+
+            <label class="toggle-row" for="calcCompound">
+              <input type="checkbox" id="calcCompound" checked />
+              <span>Enable Daily Auto-Compounding (AI Vault)</span>
+            </label>
+
+            <div class="calc-results">
+              <div class="res-box">
+                <span>Estimated Daily</span>
+                <strong id="resDaily">$3.29</strong>
+              </div>
+              <div class="res-box">
+                <span>Estimated Monthly</span>
+                <strong id="resMonthly">$100.00</strong>
+              </div>
+              <div class="res-box res-box-highlight">
+                <span>Estimated Token Allocation (Illustrative Only &mdash; Not Financial Advice) (<span id="resPeriodLabel">365d</span>)</span>
+                <strong class="text-emerald" id="resProfit">+$1,355.62</strong>
+              </div>
+              <div class="res-box res-box-highlight">
+                <span>Illustrative Ending Allocation (Not Guaranteed)</span>
+                <strong class="text-gold" id="resTotal">$6,355.62</strong>
+              </div>
+            </div>
+
+            <a class="btn btn-primary btn-full" href="https://qexchange.onrender.com" target="_blank" rel="noopener noreferrer">
+              Explore QExchange &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live Fee & Feature Comparison Matrix -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">BENCHMARK COMPARISON</span>
+          <h2>Why Traders &amp; Builders Choose QChain</h2>
+          <p>Stop paying $1.92&ndash;$3.83 per TRON USDT transfer or holding extra gas coins just to move stablecoins. Compare QChain head-to-head against legacy networks.</p>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Network</th>
+                  <th>Stablecoin Transfer Fee</th>
+                  <th>New Wallet Fee</th>
+                  <th>Finality Speed</th>
+                  <th>Gas Coin Needed</th>
+                  <th>@username Pay</th>
+                  <th>Post-Quantum (ML-DSA-65)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td>
+                    <div class="net-name">
+                      <span class="net-badge">WINNER</span>
+                      <strong>QChain (Proton Mode)</strong>
+                    </div>
+                  </td>
+                  <td><strong class="text-emerald">$0.00</strong> (0.00 QCN)</td>
+                  <td><strong class="text-emerald">$0.00</strong></td>
+                  <td><strong class="text-gold">~0.4 sec</strong></td>
+                  <td>None (0-Gas)</td>
+                  <td><span class="chk yes">Native</span></td>
+                  <td><span class="chk yes">Built-In + ZK</span></td>
+                </tr>
+                <tr>
+                  <td><strong>TRON (TRC-20)</strong></td>
+                  <td class="text-danger">$1.90 &ndash; $1.94</td>
+                  <td class="text-danger">$3.78 &ndash; $3.83</td>
+                  <td>~58 sec</td>
+                  <td>TRX / Energy</td>
+                  <td><span class="chk no">No</span></td>
+                  <td><span class="chk no">No</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Ethereum (ERC-20)</strong></td>
+                  <td>$0.04 &ndash; $2.00+</td>
+                  <td>$0.09 &ndash; $4.00+</td>
+                  <td>2.4 &ndash; 15 min</td>
+                  <td>ETH</td>
+                  <td><span class="chk warn">Paid ENS</span></td>
+                  <td><span class="chk no">No</span></td>
+                </tr>
+                <tr>
+                  <td><strong>BNB Smart Chain (BEP-20)</strong></td>
+                  <td>$0.001 &ndash; $0.002</td>
+                  <td>$0.0015</td>
+                  <td>~7 sec</td>
+                  <td>BNB</td>
+                  <td><span class="chk warn">Paid Add-on</span></td>
+                  <td><span class="chk no">No</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Solana (SPL)</strong></td>
+                  <td>~$0.0003</td>
+                  <td>~$0.045 (ATA)</td>
+                  <td>0.45 &ndash; 7 sec</td>
+                  <td>SOL</td>
+                  <td><span class="chk warn">Paid SNS</span></td>
+                  <td><span class="chk no">No</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Whitepaper v2.0 & Roadmap -->
+    <section class="section section-alt" id="whitepaper">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-kicker">TECHNICAL DOCUMENTATION</span>
+            <h2>Official QCOIN &amp; QExchange Whitepaper v2.0</h2>
+            <p>Explore the full protocol specification or export a clean printable PDF copy with one click.</p>
+          </div>
+          <div class="wp-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="wpExpandAllBtn">Show All Chapters</button>
+            <button type="button" class="btn btn-primary btn-sm" id="wpPrintBtn">Print / Save Whitepaper PDF</button>
+          </div>
+        </div>
+
+        <div class="wp-shell">
+          <div class="wp-tabs" role="tablist" aria-label="Whitepaper Chapters">
+            <button type="button" class="wp-tab active" role="tab" aria-selected="true" data-chapter="exec">1. Executive Summary</button>
+            <button type="button" class="wp-tab" role="tab" aria-selected="false" data-chapter="pqc">2. Post-Quantum Consensus</button>
+            <button type="button" class="wp-tab" role="tab" aria-selected="false" data-chapter="qusdt">3. Demand-Driven QUSDT Treasury</button>
+            <button type="button" class="wp-tab" role="tab" aria-selected="false" data-chapter="rwa">4. RWA &amp; AI Compute Economy</button>
+            <button type="button" class="wp-tab" role="tab" aria-selected="false" data-chapter="sec">5. Security &amp; ZK Architecture</button>
+          </div>
+
+          <div class="wp-body" id="wpBody">
+            <article class="wp-chapter active" data-chapter="exec">
+              <h3>1. Executive Summary</h3>
+              <p><strong>QCOIN Chain (v2.4.0)</strong> and <strong>QExchange (v2.8.0)</strong> form a vertically integrated financial operating system designed for global retail and institutional traders. Today&rsquo;s crypto ecosystem forces users to juggle fragmented wallets, volatile gas fees (such as $1.92&ndash;$3.83 on TRON TRC-20), unverified smart contracts, and ECDSA keys vulnerable to future quantum decryption.</p>
+              <p>QCOIN eliminates these barriers by combining a <strong>0.4-second Post-Quantum Layer-1</strong> with a <strong>544+ pair universal QUSDT exchange</strong>. Users onboard in seconds via human-readable <code>@username</code> identities, trade Spot, Futures, Gold, Forex, and AI Signals in Simple or Pro Mode, and settle 11 native assets directly on QChain with <strong>$0.00 gas</strong>.</p>
+              <div class="wp-callout">
+                <strong>Core Design Mandate:</strong> Every trade on QExchange settles in <strong>QUSDT</strong>, every transfer on QChain costs <strong>$0.00</strong> in Proton Mode, and every keypair is protected by <strong>NIST ML-DSA-65</strong> post-quantum cryptography.
+              </div>
+            </article>
+
+            <article class="wp-chapter" data-chapter="pqc">
+              <h3>2. Post-Quantum Consensus &amp; Proton Zero-Gas Engine</h3>
+              <p>QChain operates a Delegated Proof-of-Stake Post-Quantum (<strong>dPoS-PQ</strong>) consensus engine with <strong>0.4-second deterministic finality</strong>. Instead of relying solely on classical secp256k1 signatures, every validator block header, cross-chain bridge relay proof, and wallet transaction is authenticated with <strong>NIST FIPS 204 ML-DSA-65 (Dilithium)</strong> and encrypted with <strong>FIPS 203 ML-KEM-768 (Kyber)</strong>.</p>
+              <p><strong>Proton Zero-Gas Resource Model:</strong> Verified accounts receive a dynamic daily transaction bandwidth quota sponsored by protocol validator emissions and exchange fee rebates. This enables <code>0.00 QCN</code> peer-to-peer transfers, AMM swaps, and Smart Contract Studio deployments without requiring recipients to pre-fund gas tokens.</p>
+            </article>
+
+            <article class="wp-chapter" data-chapter="qusdt">
+              <h3>3. Demand-Driven QUSDT 1:1 Treasury Model</h3>
+              <p><strong>QUSDT</strong> is the universal unit of account across all 544 Spot pairs and 544 Perpetual Futures contracts on QExchange (<code>BTC/QUSDT</code>, <code>ETH/QUSDT</code>, <code>XAU/QUSDT</code>, <code>QCOIN/QUSDT</code>, <code>QCN/QUSDT</code>) as well as a native asset on QChain.</p>
+              <ul>
+                <li><strong>Elastic Demand-Driven Minting:</strong> Supply expands automatically 1:1 whenever users deposit PKR (Easypaisa/JazzCash/Bank), USD, AED, or external USDT into the QUSDT Treasury.</li>
+                <li><strong>1:1 Redemption &amp; Burn:</strong> Withdrawals and fiat redemptions atomically burn QUSDT, guaranteeing 100% reserve parity at all times.</li>
+                <li><strong>Verified Trader Welcome Bonus:</strong> Newly verified traders receive a <strong>500 QUSDT</strong> trading bonus usable on Spot &amp; Futures (locked against direct withdrawal, while profits and user deposits withdraw freely).</li>
+              </ul>
+            </article>
+
+            <article class="wp-chapter" data-chapter="rwa">
+              <h3>4. RWA Vault &amp; Decentralized AI Compute Economy</h3>
+              <p>Beyond crypto-native liquidity, QChain embeds two high-growth real-yield sectors natively inside the wallet:</p>
+              <ul>
+                <li><strong>RWA Vault:</strong> Fractionalized exposure to Gold (<code>qXAU</code>), US Treasury Bills (<code>qTBILL</code>, 5.25% APY), Dubai &amp; London Real Estate (<code>qPROP</code>, 8.90% APY), and Pre-IPO Tech Baskets (<code>qIPO</code>) with instant QUSDT settlement.</li>
+                <li><strong>AI Compute &amp; Autonomous Agents:</strong> Stakers supply capital to decentralized GPU clusters (24%&ndash;31% APY) powering QExchange&rsquo;s 1-Tap AI Trade Signals, Grid/DCA Algo Bots, and on-chain Quantum Arbitrage &amp; Risk Guard agents.</li>
+              </ul>
+            </article>
+
+            <article class="wp-chapter" data-chapter="sec">
+              <h3>5. Security, ZK-Privacy Shield &amp; Institutional Custody</h3>
+              <p>QChain v2.4.0 introduces institutional-grade custody and privacy primitives usable directly from mobile:</p>
+              <ul>
+                <li><strong>ZK-Privacy Shield:</strong> Shield and unshield <code>QUSDT</code>, <code>QCOIN</code>, or <code>QCN</code> into a confidential ZK-STARK pool where on-chain amounts stay <code>HIDDEN</code>, while preserving regulatory compatibility via user-controlled <strong>Selective Compliance View Keys</strong>.</li>
+                <li><strong>Multi-Sig &amp; Cold-Vault Mode:</strong> Create <code>2-of-3</code> or <code>3-of-5</code> team treasuries, enforce 24h&ndash;72h air-gapped withdrawal cooldowns, and assign trusted <code>@username</code> Social Recovery Guardians.</li>
+                <li><strong>Exchange Controls:</strong> QExchange includes Portfolio Margin stress testing (-5% to -40%), an Emergency Circuit Breaker, and a real-time Admin Audit Log.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- 2026-2027 Roadmap -->
+        <div class="roadmap-wrap" id="roadmap">
+          <div class="section-head" style="margin-top: 4rem;">
+            <span class="section-kicker">EXECUTION TIMELINE</span>
+            <h2>2026&ndash;2027 Ecosystem Roadmap</h2>
+          </div>
+
+          <div class="roadmap-grid">
+            <div class="road-card road-done">
+              <div class="road-top">
+                <span class="road-q">Q4 2026</span>
+                <span class="badge badge-live">LIVE NOW</span>
+              </div>
+              <h3>All-in-One Mainnet &amp; Universal QUSDT</h3>
+              <ul>
+                <li>QChain v2.4.0: 11 native coins, ML-DSA-65 PQC, ZK-Privacy Shield &amp; Smart Contract Studio</li>
+                <li>QExchange v2.8.0: 544+ QUSDT Spot &amp; Futures pairs, Simple/Pro Mode, Algo Bots &amp; AI Signals</li>
+                <li>1-Tap QExchange &harr; QChain $0.00 Instant Sync &amp; Signed Android APKs</li>
+              </ul>
+            </div>
+
+            <div class="road-card">
+              <div class="road-top">
+                <span class="road-q">Q1 2027</span>
+                <span class="badge badge-next">NEXT</span>
+              </div>
+              <h3>Global App Stores &amp; Institutional Liquidity</h3>
+              <ul>
+                <li>Google Play Store &amp; iOS App Store public rollout</li>
+                <li>PancakeSwap &amp; Tier-1 CEX QCOIN / QUSDT liquidity pools</li>
+                <li>Expanded Pakistan, UAE &amp; MENA instant P2P fiat rails</li>
+              </ul>
+            </div>
+
+            <div class="road-card">
+              <div class="road-top">
+                <span class="road-q">Q2 2027</span>
+                <span class="badge badge-plan">PLANNED</span>
+              </div>
+              <h3>RWA Expansion &amp; White-Label Broker Network</h3>
+              <ul>
+                <li>50+ tokenized global equities, sovereign T-Bills &amp; real estate vaults</li>
+                <li>100+ partner sub-exchanges live on QExchange Broker Portal</li>
+                <li>Hardware cold-wallet SDK &amp; institutional custodian APIs</li>
+              </ul>
+            </div>
+
+            <div class="road-card">
+              <div class="road-top">
+                <span class="road-q">Q3 2027</span>
+                <span class="badge badge-plan">PLANNED</span>
+              </div>
+              <h3>Global Scaling &amp; Decentralized AI Mesh</h3>
+              <ul>
+                <li>100,000+ TPS sharded post-quantum validator mesh</li>
+                <li>Open QChain Merchant Pay SDK across 10,000+ global merchants</li>
+                <li>Full QCOIN DAO treasury autonomy &amp; deflationary burn milestones</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. App Showcase, Downloads & FAQ -->
+    <section class="section" id="downloads">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-kicker">REAL PRODUCT SCREENS</span>
+            <h2>App Showcase &amp; Direct Downloads</h2>
+            <p>Explore live screens from <strong>QExchange v2.8.0</strong> and <strong>QChain Wallet v2.4.0</strong>. Click any screenshot to inspect full HD detail.</p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter App Screenshots">
+            <button type="button" class="filter-btn active" data-filter="all">All Screens (6)</button>
+            <button type="button" class="filter-btn" data-filter="qexchange">QExchange</button>
+            <button type="button" class="filter-btn" data-filter="qchain">QChain Wallet</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <figure class="shot-card" data-category="qexchange">
+            <div class="shot-img-wrap">
+              <img src="./assets/qexchange-simple-mode.png" alt="QExchange Simple Mode and 2-Tap Quick Buy" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="shot-tag">QEXCHANGE &bull; LITE / PRO</span>
+              <h4>Simple Mode &amp; 2-Tap Quick Buy</h4>
+              <p>Beginner-friendly home screen with instant $10&ndash;$500 QUSDT presets and 1-tap Pro Mode switch.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="qexchange">
+            <div class="shot-img-wrap">
+              <img src="./assets/qexchange-qusdt-markets.png" alt="QExchange Universal QUSDT Spot and Futures Trading" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="shot-tag">QEXCHANGE &bull; 544+ PAIRS</span>
+              <h4>Universal QUSDT Markets</h4>
+              <p>Every Spot &amp; Perpetual Futures pair quoted and settled in 1:1 demand-driven QUSDT.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="qexchange">
+            <div class="shot-img-wrap">
+              <img src="./assets/qexchange-algo-bots.png" alt="QExchange Institutional Algo Grid and DCA Bots" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="shot-tag">QEXCHANGE &bull; ALGO SUITE</span>
+              <h4>Institutional Grid &amp; DCA Bots</h4>
+              <p>Automated Spot &amp; Futures bots, 2&times;2 Multi-Chart Terminal, and Portfolio Margin risk controls.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="qchain">
+            <div class="shot-img-wrap">
+              <img src="./assets/qchain-all-coins.png" alt="QChain Wallet All 11 Native Coins Portfolio" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="shot-tag">QCHAIN WALLET &bull; 11 COINS</span>
+              <h4>All 11 Native Coins Portfolio</h4>
+              <p>Hold QCN, QCOIN, QUSDT, qBTC, qETH, qSOL, qBNB, and RWA tokens natively on QChain.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="qchain">
+            <div class="shot-img-wrap">
+              <img src="./assets/qchain-qr-pay.png" alt="QChain Direct Zero-Gas Send and QR Pay" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="shot-tag">QCHAIN WALLET &bull; $0.00 GAS</span>
+              <h4>Zero-Gas @username &amp; QR Pay</h4>
+              <p>Instant 0.4s transfers via @username, qcn1 address, or scannable Merchant QR codes.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" data-category="qchain">
+            <div class="shot-img-wrap">
+              <img src="./assets/qchain-zk-privacy.png" alt="QChain ZK-Privacy Shield and Smart Contract Studio" loading="lazy" />
+            </div>
+            <figcaption>
+              <span class="shot-tag">QCHAIN WALLET &bull; ZK + CONTRACTS</span>
+              <h4>ZK-Privacy Shield &amp; Contract Studio</h4>
+              <p>Confidential shielded transfers with View Keys plus 0-gas Smart Contract Studio deployment.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Download Cards -->
+        <div class="download-grid">
+          <div class="dl-card">
+            <div class="dl-top">
+              <span class="dl-badge">ANDROID APK &amp; WEB APP</span>
+              <span class="dl-ver">v2.8.0</span>
+            </div>
+            <h3>QExchange Mobile &amp; Web</h3>
+            <p>Trade 544+ universal <strong>QUSDT</strong> Spot &amp; Futures pairs, run Grid/DCA bots, claim 1-tap AI Signals, and earn up to 24% APR with Easy Earn.</p>
+            <ul class="dl-specs">
+              <li>Verified traders receive <strong>500 QUSDT</strong> trading bonus</li>
+              <li>1-tap QChain Zero-Fee Instant Sync built in</li>
+              <li>English, Urdu (اردو) &amp; Arabic (العربية) RTL support</li>
+            </ul>
+            <div class="dl-actions">
+              <a class="btn btn-primary" href="https://qexchange.onrender.com" target="_blank" rel="noopener noreferrer">Open QExchange Web App</a>
+              <a class="btn btn-outline" href="https://qexchange.onrender.com/#download-apk" target="_blank" rel="noopener noreferrer">Download Android App</a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-top">
+              <span class="dl-badge">ANDROID APK &amp; EXPLORER</span>
+              <span class="dl-ver">v2.4.0</span>
+            </div>
+            <h3>QChain Post-Quantum Wallet</h3>
+            <p>Self-custodial Layer-1 wallet for all <strong>11 native QChain coins</strong> with <strong>$0.00 gas</strong> @username pay, DeFi AMM, RWA Vault, ZK-Privacy Shield, and Smart Contract Studio.</p>
+            <ul class="dl-specs">
+              <li>NIST <strong>ML-DSA-65</strong> Post-Quantum keypair protection</li>
+              <li>Multi-Sig (2-of-3 / 3-of-5), Cold-Vault &amp; Guardians</li>
+              <li>Live Mainnet Validator Explorer &amp; Quantum Bridge</li>
+            </ul>
+            <div class="dl-actions">
+              <a class="btn btn-primary" href="https://qchain-node.onrender.com" target="_blank" rel="noopener noreferrer">Open QChain Explorer</a>
+              <a class="btn btn-outline" href="https://qchain-node.onrender.com/#download-apk" target="_blank" rel="noopener noreferrer">Download Android App</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">FREQUENTLY ASKED QUESTIONS</span>
+          <h2>Everything Traders &amp; Investors Ask</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>How does the 1:1 demand-driven QUSDT stablecoin work?</span>
+              <span class="faq-icon" aria-hidden="true">&minus;</span>
+            </button>
+            <div class="faq-a">
+              <p>Every Spot and Perpetual Futures pair on QExchange trades in <strong>QUSDT</strong>. When users deposit fiat (PKR via Easypaisa/JazzCash/Bank, USD, AED) or external USDT, the QUSDT Treasury automatically mints QUSDT 1:1 so supply scales cleanly with demand. On withdrawal or redemption, QUSDT is burned 1:1 to preserve full backing.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Are QChain transfers really $0.00 gas?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>Yes. In Proton Mode, verified QChain accounts send QUSDT, QCOIN, QCN, qBTC, qETH, and all 11 native coins to any <code>@username</code> or <code>qcn1...</code> address with <strong>$0.00 gas</strong> and ~0.4s finality — eliminating the $1.92&ndash;$3.83 TRON TRC-20 transfer fee.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>How do I claim the 500 QUSDT Verified Trading Bonus?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>Create your QExchange account and complete quick identity verification. Once approved, <strong>500 QUSDT</strong> is credited as a verified trading bonus usable across Spot &amp; Perpetual Futures. The bonus itself cannot be withdrawn directly as free cash, while all trading profits and your own deposits withdraw anytime.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>What makes QCOIN Chain post-quantum secure?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>Unlike legacy chains relying solely on ECDSA, QChain signs transactions, validator blocks, and bridge proofs using <strong>NIST ML-DSA-65 (Dilithium)</strong> and protects key exchange with <strong>ML-KEM-768 (Kyber)</strong>, combined with 1-tap key rotation and ZK-STARK confidential transfers.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Can I move funds instantly between QExchange and QChain Wallet?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" hidden>
+              <p>Yes. Both QExchange v2.8.0 and QChain Wallet v2.4.0 include <strong>1-Tap Instant Sync</strong>. Link your <code>@username</code> or <code>qcn1...</code> address once, optionally enable Auto-Deposit, and move QUSDT, QCOIN, QCN, qBTC, or qETH back and forth with $0.00 fee in under a second.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="30" height="30" fill="none">
+                <rect width="36" height="36" rx="9" fill="#d9a441"/>
+                <circle cx="17.5" cy="17.5" r="8" stroke="#07090d" stroke-width="3"/>
+                <path d="M21 21L26.5 26.5" stroke="#07090d" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong>QCOIN ECOSYSTEM</strong>
+              <small>QCOIN CHAIN v2.4.0 &bull; QEXCHANGE v2.8.0</small>
+            </span>
+          </div>
+          <p>The all-in-one Post-Quantum Layer-1 blockchain and universal QUSDT trading exchange built for speed, zero-gas payments, real-world assets, and AI-powered trading.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ecosystem</h4>
+          <a href="https://qexchange.onrender.com" target="_blank" rel="noopener noreferrer">QExchange Web App</a>
+          <a href="https://qchain-node.onrender.com" target="_blank" rel="noopener noreferrer">QChain Explorer &amp; Wallet</a>
+          <a href="#tokenomics">Tokenomics &amp; Calculator</a>
+          <a href="#whitepaper">Whitepaper v2.0</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="#architecture">5-Pillar Architecture</a>
+          <a href="#compare">Network Fee Comparison</a>
+          <a href="#roadmap">2026&ndash;2027 Roadmap</a>
+          <a href="#downloads">Android Apps</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Trust</h4>
+          <a href="https://mf6515472763-alt.github.io/qexchange-privacy-policy/" target="_blank" rel="noopener noreferrer">QExchange Privacy Policy</a>
+          <a href="https://mf6515472763-alt.github.io/qchain-privacy-policy/" target="_blank" rel="noopener noreferrer">QChain Wallet Privacy Policy</a>
+          <a href="#faq">Security &amp; Compliance FAQ</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 QCOIN Chain &amp; QExchange. All rights reserved.</span>
+        <span>Built for global traders &bull; Universal QUSDT Settlement</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for HD Screenshots -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
