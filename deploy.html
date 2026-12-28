@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iI2U4Yjk1NCIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgZm9udC1zaXplPSIyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzFhMTIwNSI+UTwvdGV4dD48L3N2Zz4=">
+<title>1-Tap Deploy QCOIN — BSC Mainnet</title>
+<style>
+:root{--bg:#07090d;--surface:#111722;--surface-2:#161f2e;--border:rgba(217,164,65,.22);--border-soft:rgba(255,255,255,.08);--text:#eef2f7;--muted:#98a4b8;--gold:#e8b954;--gold-bright:#f8d882;--gold-deep:#b37e22;--emerald:#2ee59d;--danger:#ff6b7a;--cyan:#38bdf8;--radius:18px}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;max-width:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;background-image:radial-gradient(600px 300px at 50% -80px,rgba(232,185,84,.16),transparent 70%)}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:18px 14px 40px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.logo{width:46px;height:46px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;font-weight:800;font-size:22px;color:#1a1205;background:linear-gradient(145deg,var(--gold-bright),var(--gold-deep));box-shadow:0 8px 24px rgba(232,185,84,.25)}
+h1{font-size:20px;margin:0;line-height:1.25}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.card{background:linear-gradient(180deg,var(--surface),#0d121b);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.step-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:16px}
+.num{width:28px;height:28px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--gold-bright);border:1px solid var(--border);background:rgba(232,185,84,.1)}
+.card.done .num{background:var(--emerald);color:#04261a;border-color:var(--emerald)}
+button,a.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 16px;font-weight:700;font-size:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:52px;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{color:#1a1205;background:linear-gradient(145deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));box-shadow:0 10px 26px rgba(232,185,84,.22)}
+.secondary{color:var(--text);background:var(--surface-2);border:1px solid var(--border-soft)}
+.green{color:#04261a;background:linear-gradient(145deg,#6ff0bd,var(--emerald))}
+.small{min-height:38px;padding:7px 12px;font-size:13px;width:auto;border-radius:10px}
+.nets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.net{background:var(--surface-2);border:1px solid var(--border-soft);color:var(--text);flex-direction:column;gap:2px;padding:10px 8px;min-height:0;font-size:14px}
+.net small{color:var(--muted);font-weight:500;font-size:12px}
+.net.active{border-color:var(--gold);background:rgba(232,185,84,.12);box-shadow:inset 0 0 0 1px var(--gold)}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-soft);font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--muted);flex:0 0 auto}
+.kv .v{font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.ok{background:rgba(46,229,157,.14);color:var(--emerald)}
+.pill.warn{background:rgba(255,107,122,.14);color:var(--danger)}
+.pill.gold{background:rgba(232,185,84,.14);color:var(--gold-bright)}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.status{margin-top:12px;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border-soft);font-size:14px;display:none;overflow-wrap:anywhere}
+.status.show{display:block}
+.status.err{border-color:rgba(255,107,122,.5);color:#ffc2c8}
+.status.info{border-color:rgba(56,189,248,.4)}
+.spin{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--gold-bright);animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.success{display:none;border:1px solid rgba(46,229,157,.55);background:linear-gradient(180deg,rgba(46,229,157,.12),var(--surface));border-radius:var(--radius);padding:18px 16px;margin-bottom:14px;text-align:center}
+.success.show{display:block}
+.success h2{margin:4px 0 6px;color:var(--emerald);font-size:24px}
+.check{width:58px;height:58px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:rgba(46,229,157,.16);color:var(--emerald);font-size:32px;font-weight:800}
+.addr{font-size:15px;background:#07090d;border:1px dashed rgba(46,229,157,.5);border-radius:12px;padding:12px;margin:12px 0;overflow-wrap:anywhere;text-align:left}
+.stack{display:grid;gap:10px;margin-top:10px}
+.verify{margin-top:14px;text-align:left;font-size:13px}
+.verify h3{font-size:14px;margin:0 0 6px;color:var(--gold-bright)}
+.hidden{display:none!important}
+ol.how{margin:8px 0 12px;padding-left:20px;font-size:14px;color:var(--muted)}
+ol.how li{margin:4px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+footer a{color:var(--gold-bright)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--emerald);color:#04261a;font-weight:700;padding:10px 16px;border-radius:12px;display:none;z-index:9;font-size:14px}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Q</div>
+    <div>
+      <h1>1-Tap Deploy QCOIN</h1>
+      <p class="sub">Official QCoin token · Fixed 100,000,000 supply · You only pay the network gas fee</p>
+    </div>
+  </header>
+
+  <!-- No wallet detected -->
+  <section class="card" id="noWallet" hidden>
+    <h2 class="step-h"><span class="num">!</span> Open this page in the MetaMask app</h2>
+    <p class="note" style="margin-top:0">No crypto wallet was detected in this browser. On your phone, open this page inside <b>MetaMask</b>:</p>
+    <ol class="how">
+      <li>Open the <b>MetaMask</b> app.</li>
+      <li>Tap the <b>Browser</b> (compass / globe) tab.</li>
+      <li>Type or paste <span class="mono">mf6515472763-alt.github.io/qcoin-official/deploy.html</span></li>
+    </ol>
+    <a class="btn primary" id="openInMetaMask" href="https://metamask.app.link/dapp/mf6515472763-alt.github.io/qcoin-official/deploy.html">Open in MetaMask App</a>
+    <button class="secondary" id="copyPageLink" style="margin-top:10px">Copy Page Link</button>
+  </section>
+
+  <!-- Step 1 -->
+  <section class="card" id="step1">
+    <h2 class="step-h"><span class="num">1</span> Connect MetaMask &amp; Switch Network</h2>
+    <div class="nets" role="group" aria-label="Network">
+      <button class="net active" id="netBsc" data-net="bsc" type="button">BSC Mainnet <small>Chain ID 56 · BNB · Recommended</small></button>
+      <button class="net" id="netBase" data-net="base" type="button">Base Mainnet <small>Chain ID 8453 · ETH</small></button>
+    </div>
+    <button class="primary" id="connectBtn" type="button">Connect MetaMask</button>
+    <div id="walletBox" class="hidden" style="margin-top:12px">
+      <div class="kv"><span class="k">Wallet</span><span class="v"><span class="mono" id="walletAddr">—</span> <button class="secondary small" id="copyWallet" type="button" style="display:inline-flex;margin-left:4px">Copy</button></span></div>
+      <div class="kv"><span class="k">Network</span><span class="v" id="netStatus">—</span></div>
+      <div class="kv"><span class="k"><span id="balLabel">BNB</span> balance</span><span class="v" id="balance">—</span></div>
+    </div>
+    <button class="secondary hidden" id="switchBtn" type="button" style="margin-top:10px">Switch Network</button>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="card" id="step2">
+    <h2 class="step-h"><span class="num">2</span> Review Contract Summary</h2>
+    <div class="kv"><span class="k">Name</span><span class="v">QCoin</span></div>
+    <div class="kv"><span class="k">Symbol</span><span class="v">QCOIN</span></div>
+    <div class="kv"><span class="k">Total Supply</span><span class="v">100,000,000 <span class="pill gold">Fixed</span></span></div>
+    <div class="kv"><span class="k">Decimals</span><span class="v">18</span></div>
+    <div class="kv"><span class="k">Buy / Sell Tax</span><span class="v">0%</span></div>
+    <div class="kv"><span class="k">Mint Backdoor</span><span class="v">None</span></div>
+    <div class="kv"><span class="k">Standard</span><span class="v" id="standardLabel">BEP-20 (ERC-20 compatible)</span></div>
+    <div class="kv"><span class="k">Owner (receives supply)</span><span class="v mono" id="ownerAddr">Your connected MetaMask wallet</span></div>
+    <div class="kv"><span class="k">Compiler</span><span class="v mono">Solidity v0.8.20 · paris · optimizer off</span></div>
+    <p class="note">The full 100,000,000 QCOIN supply is minted once, to the wallet that deploys. There is no owner function, no mint, no pause, no blacklist and no tax.</p>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="card" id="step3">
+    <h2 class="step-h"><span class="num">3</span> Deploy QCOIN</h2>
+    <button class="primary" id="deployBtn" type="button" disabled>Deploy QCOIN on BSC Mainnet</button>
+    <p class="note" id="deployHint">Connect MetaMask in Step 1 to enable deployment. Gas is usually under $0.20–$3 and is paid in <span id="gasToken">BNB</span> from your wallet.</p>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- Success -->
+  <section class="success" id="successCard">
+    <div class="check">✓</div>
+    <h2 id="successTitle">QCOIN Deployed Live!</h2>
+    <div class="note" id="successNet" style="margin:0"></div>
+    <div class="addr mono" id="contractAddress"></div>
+    <div class="stack">
+      <button class="green" id="copyContract" type="button">1-Tap Copy Contract Address</button>
+      <a class="btn secondary" id="explorerLink" href="#" target="_blank" rel="noopener">View on BscScan</a>
+      <button class="secondary" id="addTokenBtn" type="button">1-Tap Add QCOIN to MetaMask</button>
+    </div>
+    <div class="verify">
+      <h3>Contract verification settings (<span id="verifyExplorer">BscScan</span>)</h3>
+      <div class="kv"><span class="k">Compiler Type</span><span class="v">Solidity (Single file)</span></div>
+      <div class="kv"><span class="k">Compiler Version</span><span class="v mono">v0.8.20+commit.a1b79de6</span></div>
+      <div class="kv"><span class="k">License</span><span class="v">MIT</span></div>
+      <div class="kv"><span class="k">Optimization</span><span class="v">No</span></div>
+      <div class="kv"><span class="k">EVM Version</span><span class="v">paris</span></div>
+      <div class="kv"><span class="k">Constructor Args</span><span class="v">None</span></div>
+      <p class="note">Paste the exact <span class="mono">QCoinToken.sol</span> source code when verifying. Save this contract address — you will need it for DEX liquidity and exchange listings.</p>
+    </div>
+  </section>
+
+  <footer>
+    <a href="./">← QCOIN Official Website</a> · Never share your Secret Recovery Phrase. This page never asks for it.
+  </footer>
+</div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+(function () {
+  "use strict";
+  var BYTECODE = "60a06040523480156200001157600080fd5b506000601260ff16600a62000027919062000281565b6305f5e100620000389190620002d2565b90508060808181525050806000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055503373ffffffffffffffffffffffffffffffffffffffff16600073ffffffffffffffffffffffffffffffffffffffff167fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef83604051620000e591906200032e565b60405180910390a3506200034b565b7f4e487b7100000000000000000000000000000000000000000000000000000000600052601160045260246000fd5b60008160011c9050919050565b6000808291508390505b600185111562000182578086048111156200015a5762000159620000f4565b5b60018516156200016a5780820291505b80810290506200017a8562000123565b94506200013a565b94509492505050565b6000826200019d576001905062000270565b81620001ad576000905062000270565b8160018114620001c65760028114620001d15762000207565b600191505062000270565b60ff841115620001e657620001e5620000f4565b5b8360020a9150848211156200020057620001ff620000f4565b5b5062000270565b5060208310610133831016604e8410600b8410161715620002415782820a9050838111156200023b576200023a620000f4565b5b62000270565b62000250848484600162000130565b925090508184048111156200026a5762000269620000f4565b5b81810290505b9392505050565b6000819050919050565b60006200028e8262000277565b91506200029b8362000277565b9250620002ca7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff84846200018b565b905092915050565b6000620002df8262000277565b9150620002ec8362000277565b9250828202620002fc8162000277565b91508282048414831517620003165762000315620000f4565b5b5092915050565b620003288162000277565b82525050565b60006020820190506200034560008301846200031d565b92915050565b608051610d5f62000367600039600061032d0152610d5f6000f3fe608060405234801561001057600080fd5b50600436106100935760003560e01c8063313ce56711610066578063313ce5671461013457806370a082311461015257806395d89b4114610182578063a9059cbb146101a0578063dd62ed3e146101d057610093565b806306fdde0314610098578063095ea7b3146100b657806318160ddd146100e657806323b872dd14610104575b600080fd5b6100a0610200565b6040516100ad9190610993565b60405180910390f35b6100d060048036038101906100cb9190610a4e565b610239565b6040516100dd9190610aa9565b60405180910390f35b6100ee61032b565b6040516100fb9190610ad3565b60405180910390f35b61011e60048036038101906101199190610aee565b61034f565b60405161012b9190610aa9565b60405180910390f35b61013c610690565b6040516101499190610b5d565b60405180910390f35b61016c60048036038101906101679190610b78565b610695565b6040516101799190610ad3565b60405180910390f35b61018a6106ad565b6040516101979190610993565b60405180910390f35b6101ba60048036038101906101b59190610a4e565b6106e6565b6040516101c79190610aa9565b60405180910390f35b6101ea60048036038101906101e59190610ba5565b6108de565b6040516101f79190610ad3565b60405180910390f35b6040518060400160405280600581526020017f51436f696e00000000000000000000000000000000000000000000000000000081525081565b600081600160003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008573ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020819055508273ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff167f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925846040516103199190610ad3565b60405180910390a36001905092915050565b7f000000000000000000000000000000000000000000000000000000000000000081565b60008073ffffffffffffffffffffffffffffffffffffffff168373ffffffffffffffffffffffffffffffffffffffff16036103bf576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016103b690610c31565b60405180910390fd5b816000808673ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020541015610440576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161043790610c9d565b60405180910390fd5b6000600160008673ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002054905082811015610504576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016104fb90610d09565b60405180910390fd5b828103600160008773ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060003373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002081905550826000808773ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008282540392505081905550826000808673ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055508373ffffffffffffffffffffffffffffffffffffffff168573ffffffffffffffffffffffffffffffffffffffff167fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef8560405161067c9190610ad3565b60405180910390a360019150509392505050565b601281565b60006020528060005260406000206000915090505481565b6040518060400160405280600581526020017f51434f494e00000000000000000000000000000000000000000000000000000081525081565b60008073ffffffffffffffffffffffffffffffffffffffff168373ffffffffffffffffffffffffffffffffffffffff1603610756576040517f08c379a000000000000000000000000000000000000000000000000000000000815260040161074d90610c31565b60405180910390fd5b816000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff1681526020019081526020016000205410156107d7576040517f08c379a00000000000000000000000000000000000000000000000000000000081526004016107ce90610c9d565b60405180910390fd5b816000803373ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff16815260200190815260200160002060008282540392505081905550816000808573ffffffffffffffffffffffffffffffffffffffff1673ffffffffffffffffffffffffffffffffffffffff168152602001908152602001600020600082825401925050819055508273ffffffffffffffffffffffffffffffffffffffff163373ffffffffffffffffffffffffffffffffffffffff167fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef846040516108cc9190610ad3565b60405180910390a36001905092915050565b6001602052816000526040600020602052806000526040600020600091509150505481565b600081519050919050565b600082825260208201905092915050565b60005b8381101561093d578082015181840152602081019050610922565b60008484015250505050565b6000601f19601f8301169050919050565b600061096582610903565b61096f818561090e565b935061097f81856020860161091f565b61098881610949565b840191505092915050565b600060208201905081810360008301526109ad818461095a565b905092915050565b600080fd5b600073ffffffffffffffffffffffffffffffffffffffff82169050919050565b60006109e5826109ba565b9050919050565b6109f5816109da565b8114610a0057600080fd5b50565b600081359050610a12816109ec565b92915050565b6000819050919050565b610a2b81610a18565b8114610a3657600080fd5b50565b600081359050610a4881610a22565b92915050565b60008060408385031215610a6557610a646109b5565b5b6000610a7385828601610a03565b9250506020610a8485828601610a39565b9150509250929050565b60008115159050919050565b610aa381610a8e565b82525050565b6000602082019050610abe6000830184610a9a565b92915050565b610acd81610a18565b82525050565b6000602082019050610ae86000830184610ac4565b92915050565b600080600060608486031215610b0757610b066109b5565b5b6000610b1586828701610a03565b9350506020610b2686828701610a03565b9250506040610b3786828701610a39565b9150509250925092565b600060ff82169050919050565b610b5781610b41565b82525050565b6000602082019050610b726000830184610b4e565b92915050565b600060208284031215610b8e57610b8d6109b5565b5b6000610b9c84828501610a03565b91505092915050565b60008060408385031215610bbc57610bbb6109b5565b5b6000610bca85828601610a03565b9250506020610bdb85828601610a03565b9150509250929050565b7f496e76616c696420726563697069656e74000000000000000000000000000000600082015250565b6000610c1b60118361090e565b9150610c2682610be5565b602082019050919050565b60006020820190508181036000830152610c4a81610c0e565b9050919050565b7f496e73756666696369656e742062616c616e6365000000000000000000000000600082015250565b6000610c8760148361090e565b9150610c9282610c51565b602082019050919050565b60006020820190508181036000830152610cb681610c7a565b9050919050565b7f496e73756666696369656e7420616c6c6f77616e636500000000000000000000600082015250565b6000610cf360168361090e565b9150610cfe82610cbd565b602082019050919050565b60006020820190508181036000830152610d2281610ce6565b905091905056fea2646970667358221220cf3d1280d7755905aa72996605ef63cec6e72493c78d3d2b22ddc3a0e927b4e464736f6c63430008140033";
+
+  var NETS = {
+    bsc: {
+      key: "bsc", chainId: "0x38", dec: 56, name: "BSC Mainnet", label: "BNB Smart Chain",
+      currency: "BNB", explorer: "BscScan", explorerUrl: "https://bscscan.com", standard: "BEP-20 (ERC-20 compatible)",
+      add: { chainId: "0x38", chainName: "BNB Smart Chain Mainnet", nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 }, rpcUrls: ["https://bsc-dataseed.binance.org/"], blockExplorerUrls: ["https://bscscan.com"] }
+    },
+    base: {
+      key: "base", chainId: "0x2105", dec: 8453, name: "Base Mainnet", label: "Base",
+      currency: "ETH", explorer: "BaseScan", explorerUrl: "https://basescan.org", standard: "ERC-20",
+      add: { chainId: "0x2105", chainName: "Base Mainnet", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: ["https://mainnet.base.org"], blockExplorerUrls: ["https://basescan.org"] }
+    }
+  };
+
+  var state = { net: NETS.bsc, account: null, chainId: null, deploying: false, deployed: null };
+  var $ = function (id) { return document.getElementById(id); };
+  var eth = null;
+
+  function normChain(c) {
+    if (c === null || c === undefined) return null;
+    if (typeof c === "number") return "0x" + c.toString(16);
+    c = String(c).toLowerCase();
+    if (/^\d+$/.test(c)) return "0x" + parseInt(c, 10).toString(16);
+    return "0x" + parseInt(c, 16).toString(16);
+  }
+  function short(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : "—"; }
+  function fmtBalance(hex) {
+    try {
+      var wei = BigInt(hex);
+      var whole = wei / 1000000000000000000n;
+      var frac = (wei % 1000000000000000000n).toString().padStart(18, "0").slice(0, 5).replace(/0+$/, "");
+      return whole.toString() + (frac ? "." + frac : "");
+    } catch (e) { return "—"; }
+  }
+  function errMsg(e) {
+    if (!e) return "Unknown error";
+    if (e.code === 4001) return "Request was rejected in MetaMask.";
+    return e.message || String(e);
+  }
+  function setStatus(msg, kind, spin) {
+    var s = $("status");
+    s.className = "status show " + (kind || "info");
+    s.textContent = "";
+    if (spin) { var d = document.createElement("span"); d.className = "spin"; s.appendChild(d); }
+    s.appendChild(document.createTextNode(msg));
+  }
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    setTimeout(function () { t.classList.remove("show"); }, 1600);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+    }
+    fallbackCopy(text); return Promise.resolve();
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function render() {
+    var n = state.net;
+    $("netBsc").classList.toggle("active", n.key === "bsc");
+    $("netBase").classList.toggle("active", n.key === "base");
+    $("standardLabel").textContent = n.standard;
+    $("balLabel").textContent = n.currency;
+    var gt = $("gasToken"); if (gt) gt.textContent = n.currency;
+    $("deployBtn").textContent = "Deploy QCOIN on " + n.name;
+
+    var connected = !!state.account;
+    $("walletBox").classList.toggle("hidden", !connected);
+    var onRight = connected && state.chainId === n.chainId;
+    if (connected) {
+      $("walletAddr").textContent = short(state.account);
+      $("ownerAddr").textContent = state.account;
+      var cur = state.chainId;
+      var curName = cur === "0x38" ? "BSC Mainnet" : cur === "0x2105" ? "Base Mainnet" : ("Chain " + (cur ? parseInt(cur, 16) : "?"));
+      $("netStatus").innerHTML = "";
+      var pill = document.createElement("span");
+      pill.className = "pill " + (onRight ? "ok" : "warn");
+      pill.textContent = onRight ? curName + " ✓" : curName + " — switch to " + n.name;
+      $("netStatus").appendChild(pill);
+    } else {
+      $("ownerAddr").textContent = "Your connected MetaMask wallet";
+    }
+    $("switchBtn").classList.toggle("hidden", !(connected && !onRight));
+    $("switchBtn").textContent = "Switch to " + n.name;
+    $("connectBtn").textContent = connected ? (onRight ? "Connected ✓" : "Connected — wrong network") : "Connect MetaMask";
+    $("step1").classList.toggle("done", onRight);
+    $("deployBtn").disabled = !onRight || state.deploying || !!state.deployed;
+    if (!state.deployed) {
+      $("deployHint").textContent = onRight
+        ? "Tap Deploy, then approve the transaction in MetaMask. Gas is paid in " + n.currency + " from your wallet."
+        : "Connect MetaMask in Step 1 (on " + n.name + ") to enable deployment.";
+    }
+  }
+
+  function refreshBalance() {
+    if (!eth || !state.account) return Promise.resolve();
+    return eth.request({ method: "eth_getBalance", params: [state.account, "latest"] }).then(function (b) {
+      $("balance").textContent = fmtBalance(b) + " " + (state.chainId === "0x2105" ? "ETH" : state.chainId === "0x38" ? "BNB" : state.net.currency);
+    }).catch(function () { $("balance").textContent = "—"; });
+  }
+  function refreshChain() {
+    if (!eth) return Promise.resolve();
+    return eth.request({ method: "eth_chainId" }).then(function (c) { state.chainId = normChain(c); render(); });
+  }
+
+  function ensureChain() {
+    return eth.request({ method: "eth_chainId" }).then(function (c) {
+      state.chainId = normChain(c);
+      if (state.chainId === state.net.chainId) return;
+      return eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: state.net.chainId }] }).catch(function (e) {
+        var code = e && (e.code || (e.data && e.data.originalError && e.data.originalError.code));
+        var msg = (e && e.message) || "";
+        if (code === 4902 || code === -32603 || /unrecognized chain|not been added|4902|wallet_addEthereumChain/i.test(msg)) {
+          return eth.request({ method: "wallet_addEthereumChain", params: [state.net.add] });
+        }
+        throw e;
+      }).then(function () {
+        // Some mobile wallets resolve before the chain actually changes; re-check shortly.
+        return new Promise(function (r) { setTimeout(r, 300); }).then(refreshChain);
+      });
+    });
+  }
+
+  function connect() {
+    if (!eth) { $("noWallet").hidden = false; return; }
+    $("connectBtn").disabled = true;
+    eth.request({ method: "eth_requestAccounts" }).then(function (accts) {
+      state.account = accts && accts[0] ? accts[0] : null;
+      return ensureChain();
+    }).then(function () {
+      return refreshChain();
+    }).then(function () {
+      return refreshBalance();
+    }).then(function () {
+      if (state.account && state.chainId !== state.net.chainId) {
+        setStatus("Wallet connected, but it is not on " + state.net.name + ". Tap \"Switch to " + state.net.name + "\".", "err");
+      } else if (state.account) {
+        $("status").className = "status";
+      }
+    }).catch(function (e) {
+      setStatus(errMsg(e), "err");
+    }).then(function () {
+      $("connectBtn").disabled = false;
+      render();
+    });
+  }
+
+  function selectNet(key) {
+    if (state.deploying) return;
+    state.net = NETS[key];
+    render();
+    if (eth && state.account) {
+      ensureChain().then(refreshChain).then(refreshBalance).catch(function (e) { setStatus(errMsg(e), "err"); }).then(render);
+    }
+  }
+
+  function pollReceipt(txHash, net, tries) {
+    tries = tries || 0;
+    return eth.request({ method: "eth_getTransactionReceipt", params: [txHash] }).then(function (r) {
+      if (r && (r.blockNumber || r.contractAddress || r.status)) return r;
+      if (tries > 450) throw new Error("Timed out waiting for confirmation. Check " + net.explorer + " for tx " + txHash);
+      return new Promise(function (res) { setTimeout(res, 2000); }).then(function () { return pollReceipt(txHash, net, tries + 1); });
+    }, function () {
+      return new Promise(function (res) { setTimeout(res, 2000); }).then(function () { return pollReceipt(txHash, net, tries + 1); });
+    });
+  }
+
+  function showSuccess(addr, net) {
+    state.deployed = { address: addr, net: net };
+    $("contractAddress").textContent = addr;
+    $("successNet").textContent = "Live on " + net.name + " (Chain ID " + net.dec + ")";
+    var link = $("explorerLink");
+    link.href = net.explorerUrl + "/address/" + addr;
+    link.textContent = "View on " + net.explorer;
+    $("verifyExplorer").textContent = net.explorer;
+    $("successCard").classList.add("show");
+    $("step3").classList.add("done");
+    setStatus("Confirmed on " + net.name + ". Your QCOIN contract address is shown below.", "info");
+    render();
+    try { $("successCard").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  }
+
+  function deploy() {
+    if (!eth || !state.account || state.deploying || state.deployed) return;
+    var net = state.net;
+    state.deploying = true; render();
+    eth.request({ method: "eth_chainId" }).then(function (c) {
+      state.chainId = normChain(c);
+      if (state.chainId !== net.chainId) throw new Error("Wrong network. Please switch to " + net.name + " first.");
+      setStatus("Waiting for MetaMask approval...", "info", true);
+      return eth.request({ method: "eth_sendTransaction", params: [{ from: state.account, data: "0x" + BYTECODE }] });
+    }).then(function (txHash) {
+      setStatus("Confirming on " + net.name + "... (tx " + short(txHash) + ")", "info", true);
+      return pollReceipt(txHash, net);
+    }).then(function (r) {
+      if (r.status && r.status !== "0x1" && r.status !== 1) throw new Error("Deployment transaction failed on-chain.");
+      if (!r.contractAddress) throw new Error("Transaction confirmed but no contract address was returned.");
+      showSuccess(r.contractAddress, net);
+    }).catch(function (e) {
+      setStatus(errMsg(e), "err");
+    }).then(function () {
+      state.deploying = false; render(); refreshBalance();
+    });
+  }
+
+  function addToken() {
+    if (!eth || !state.deployed) return;
+    eth.request({
+      method: "wallet_watchAsset",
+      params: { type: "ERC20", options: { address: state.deployed.address, symbol: "QCOIN", decimals: 18 } }
+    }).then(function (ok) { if (ok) toast("QCOIN added to MetaMask"); }).catch(function (e) { setStatus(errMsg(e), "err"); });
+  }
+
+  function init() {
+    eth = window.ethereum || null;
+    if (eth && eth.providers && eth.providers.length) {
+      for (var i = 0; i < eth.providers.length; i++) { if (eth.providers[i].isMetaMask) { eth = eth.providers[i]; break; } }
+    }
+    if (!eth) {
+      $("noWallet").hidden = false;
+      $("connectBtn").disabled = true;
+      $("connectBtn").textContent = "Open in MetaMask to Connect";
+    } else {
+      if (eth.on) {
+        eth.on("accountsChanged", function (a) { state.account = a && a[0] ? a[0] : null; render(); refreshBalance(); });
+        eth.on("chainChanged", function (c) { state.chainId = normChain(c); render(); refreshBalance(); });
+      }
+      // If already authorized, show the wallet without prompting.
+      eth.request({ method: "eth_accounts" }).then(function (a) {
+        if (a && a[0]) { state.account = a[0]; return refreshChain().then(refreshBalance); }
+      }).catch(function () {});
+    }
+    $("connectBtn").addEventListener("click", connect);
+    $("switchBtn").addEventListener("click", function () { ensureChain().then(refreshChain).then(refreshBalance).catch(function (e) { setStatus(errMsg(e), "err"); }).then(render); });
+    $("netBsc").addEventListener("click", function () { selectNet("bsc"); });
+    $("netBase").addEventListener("click", function () { selectNet("base"); });
+    $("deployBtn").addEventListener("click", deploy);
+    $("addTokenBtn").addEventListener("click", addToken);
+    $("copyWallet").addEventListener("click", function () { if (state.account) copyText(state.account).then(function () { toast("Wallet address copied"); }); });
+    $("copyContract").addEventListener("click", function () { if (state.deployed) copyText(state.deployed.address).then(function () { toast("Contract address copied"); }); });
+    $("copyPageLink").addEventListener("click", function () { copyText("https://mf6515472763-alt.github.io/qcoin-official/deploy.html").then(function () { toast("Page link copied"); }); });
+    render();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+</body>
+</html>
