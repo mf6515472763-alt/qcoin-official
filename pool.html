@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iI2U4Yjk1NCIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgZm9udC1zaXplPSIyMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzFhMTIwNSI+UTwvdGV4dD48L3N2Zz4=">
+<title>Open QCOIN Test Pool — PancakeSwap</title>
+<style>
+:root{--bg:#07090d;--surface:#111722;--surface-2:#161f2e;--border:rgba(217,164,65,.22);--border-soft:rgba(255,255,255,.08);--text:#eef2f7;--muted:#98a4b8;--gold:#e8b954;--gold-bright:#f8d882;--gold-deep:#b37e22;--emerald:#2ee59d;--danger:#ff6b7a;--cyan:#38bdf8;--radius:18px}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;max-width:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;background-image:radial-gradient(600px 300px at 50% -80px,rgba(232,185,84,.16),transparent 70%)}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:18px 14px 40px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.logo{width:46px;height:46px;border-radius:14px;flex:0 0 auto;display:grid;place-items:center;font-weight:800;font-size:22px;color:#1a1205;background:linear-gradient(145deg,var(--gold-bright),var(--gold-deep));box-shadow:0 8px 24px rgba(232,185,84,.25)}
+h1{font-size:20px;margin:0;line-height:1.25}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.card{background:linear-gradient(180deg,var(--surface),#0d121b);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.step-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:16px}
+.num{width:28px;height:28px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--gold-bright);border:1px solid var(--border);background:rgba(232,185,84,.1)}
+.card.done .num{background:var(--emerald);color:#04261a;border-color:var(--emerald)}
+button,a.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 16px;font-weight:700;font-size:16px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:52px;-webkit-tap-highlight-color:transparent;text-align:center}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{color:#1a1205;background:linear-gradient(145deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));box-shadow:0 10px 26px rgba(232,185,84,.22)}
+.secondary{color:var(--text);background:var(--surface-2);border:1px solid var(--border-soft)}
+.green{color:#04261a;background:linear-gradient(145deg,#6ff0bd,var(--emerald))}
+.small{min-height:38px;padding:7px 12px;font-size:13px;width:auto;border-radius:10px}
+.kv{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-soft);font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--muted);flex:0 0 auto}
+.kv .v{font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.ok{background:rgba(46,229,157,.14);color:var(--emerald)}
+.pill.warn{background:rgba(255,107,122,.14);color:var(--danger)}
+.pill.gold{background:rgba(232,185,84,.14);color:var(--gold-bright)}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+label.lbl{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+.inp{display:flex;align-items:center;gap:8px;background:#07090d;border:1px solid var(--border-soft);border-radius:12px;padding:4px 12px}
+.inp:focus-within{border-color:var(--gold)}
+.inp input{flex:1;min-width:0;width:100%;background:transparent;border:0;outline:0;color:var(--text);font:inherit;font-size:18px;font-weight:600;padding:10px 0}
+.inp .unit{color:var(--gold-bright);font-weight:700;font-size:14px;flex:0 0 auto}
+.warnbox{margin-top:12px;padding:12px;border-radius:12px;background:rgba(255,107,122,.08);border:1px solid rgba(255,107,122,.45);color:#ffc2c8;font-size:14px;overflow-wrap:anywhere}
+.risk{padding:12px;border-radius:12px;background:rgba(232,185,84,.08);border:1px solid var(--border);font-size:14px}
+.risk b{color:var(--gold-bright)}
+.status{margin-top:12px;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border-soft);font-size:14px;display:none;overflow-wrap:anywhere}
+.status.show{display:block}
+.status.err{border-color:rgba(255,107,122,.5);color:#ffc2c8}
+.status.info{border-color:rgba(56,189,248,.4)}
+.status.ok{border-color:rgba(46,229,157,.5);color:#b9f7dd}
+.spin{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:var(--gold-bright);animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.success{display:none;border:1px solid rgba(46,229,157,.55);background:linear-gradient(180deg,rgba(46,229,157,.12),var(--surface));border-radius:var(--radius);padding:18px 16px;margin-bottom:14px;text-align:center}
+.success.show{display:block}
+.success h2{margin:4px 0 6px;color:var(--emerald);font-size:24px}
+.check{width:58px;height:58px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:rgba(46,229,157,.16);color:var(--emerald);font-size:32px;font-weight:800}
+.addr{font-size:15px;background:#07090d;border:1px dashed rgba(46,229,157,.5);border-radius:12px;padding:12px;margin:12px 0;overflow-wrap:anywhere;text-align:left}
+.stack{display:grid;gap:10px;margin-top:10px}
+.wallets{display:grid;gap:8px;margin-top:10px}
+a{color:var(--gold-bright)}
+ol.how{margin:8px 0 12px;padding-left:20px;font-size:14px;color:var(--muted)}
+ol.how li{margin:4px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Q</div>
+    <div>
+      <h1>Open QCOIN Test Pool</h1>
+      <p class="sub">PancakeSwap on BNB Smart Chain · Small test pool · Your wallet signs, you approve every step</p>
+    </div>
+  </header>
+
+  <section class="card" id="noWallet" hidden>
+    <h2 class="step-h"><span class="num">!</span> No wallet found in this browser</h2>
+    <p class="note" style="margin-top:0">This page needs a crypto wallet. On your phone, open it inside your wallet app's built-in browser (MetaMask, Trust Wallet or Coinbase Wallet):</p>
+    <ol class="how">
+      <li>Open your wallet app.</li>
+      <li>Open its <b>Browser</b> tab.</li>
+      <li>Paste this page's link: <span class="mono" id="pageLinkText"></span></li>
+    </ol>
+    <button class="secondary" id="copyPageLink">Copy Page Link</button>
+  </section>
+
+  <section class="card" id="connectCard">
+    <h2 class="step-h"><span class="num" id="numConnect">1</span> Connect your wallet</h2>
+    <button class="primary" id="connectBtn">Connect Wallet</button>
+    <div class="wallets hidden" id="walletList"></div>
+    <div id="walletInfo" class="hidden" style="margin-top:6px">
+      <div class="kv"><span class="k">Wallet</span><span class="v mono" id="acctText">—</span></div>
+      <div class="kv"><span class="k">Network</span><span class="v" id="netText">—</span></div>
+      <div class="kv"><span class="k">Your BNB</span><span class="v" id="bnbBalText">—</span></div>
+      <div class="kv"><span class="k">Your QCOIN</span><span class="v" id="qBalText">—</span></div>
+    </div>
+    <button class="secondary hidden" id="switchBtn" style="margin-top:10px">Switch to BNB Smart Chain</button>
+    <div class="warnbox hidden" id="wrongWallet">This is not the QCOIN wallet. Please switch your wallet app to the account <span class="mono">0x2C4e…C066</span> (the one that holds the QCOIN), then come back. Nothing can be done from this account.</div>
+    <div class="status" id="connectStatus"></div>
+  </section>
+
+  <section class="card" id="amountCard">
+    <h2 class="step-h"><span class="num">2</span> Choose the amounts</h2>
+    <label class="lbl" for="qAmt">QCOIN to put in the pool</label>
+    <div class="inp"><input id="qAmt" inputmode="decimal" autocomplete="off" value="25000000"><span class="unit">QCOIN</span></div>
+    <label class="lbl" for="bAmt">BNB to put in the pool</label>
+    <div class="inp"><input id="bAmt" inputmode="decimal" autocomplete="off" value=""><span class="unit">BNB</span></div>
+    <p class="note" id="suggestNote">The BNB amount is set to about $15.</p>
+    <div style="margin-top:8px">
+      <div class="kv"><span class="k">BNB price</span><span class="v" id="priceText">Loading…</span></div>
+      <div class="kv"><span class="k">BNB value in pool</span><span class="v" id="bnbUsdText">—</span></div>
+      <div class="kv"><span class="k">Starting price</span><span class="v" id="startPriceText">—</span></div>
+      <div class="kv"><span class="k">Pool status</span><span class="v" id="pairText">Checking…</span></div>
+    </div>
+    <div class="warnbox hidden" id="bnbWarn"></div>
+    <div class="warnbox hidden" id="qWarn"></div>
+    <div class="warnbox hidden" id="pairWarn">A QCOIN pool with money in it already exists on PancakeSwap. To stay safe, this page will not create one. Please check it on <a id="pairWarnLink" href="https://pancakeswap.finance/v2/add/BNB/0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5" target="_blank" rel="noopener">PancakeSwap</a> before doing anything.</div>
+  </section>
+
+  <section class="card" id="riskCard">
+    <h2 class="step-h"><span class="num">!</span> Please read before you start</h2>
+    <div class="risk"><b>This is a test, and you can lose money.</b> Once the pool is open, other people, testers and trading bots can buy and sell against it. If they sell QCOIN into the pool, they take BNB out of it, and you could lose most of the BNB you put in. The money is <b>not locked</b>, so you can take it back later on PancakeSwap, but what comes back may be less than you put in.</div>
+  </section>
+
+  <section class="card" id="actionCard">
+    <h2 class="step-h"><span class="num" id="numAction">3</span> Open the pool</h2>
+    <p class="note" style="margin:0 0 12px">There are two approvals in your wallet. <b>Step A</b> lets PancakeSwap use exactly the QCOIN amount above (not more). <b>Step B</b> puts the QCOIN and BNB into the pool. Each step costs a small network fee in BNB.</p>
+    <div class="stack">
+      <button class="secondary" id="approveBtn" disabled>Step A: Allow QCOIN</button>
+      <button class="primary" id="addBtn" disabled>Step B: Open Pool</button>
+    </div>
+    <div class="status" id="actionStatus"></div>
+    <p class="note">Or do it yourself on <a id="pcsLink" href="https://pancakeswap.finance/v2/add/BNB/0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5" target="_blank" rel="noopener">PancakeSwap: add BNB + QCOIN liquidity (V2)</a>.</p>
+  </section>
+
+  <section class="success" id="successCard">
+    <div class="check">✓</div>
+    <h2>Pool is open!</h2>
+    <p class="note" style="margin-top:0">Your QCOIN and BNB are now in the pool. The pool share tokens (LP tokens) are in your wallet.</p>
+    <div class="note" style="text-align:left">Pool address</div>
+    <div class="addr mono" id="pairAddrText">—</div>
+    <div class="stack">
+      <button class="secondary" id="copyPair">Copy Pool Address</button>
+      <a class="btn secondary" id="scanPair" href="#" target="_blank" rel="noopener">View Pool on BscScan</a>
+      <a class="btn secondary" id="scanTx" href="#" target="_blank" rel="noopener">View Transaction on BscScan</a>
+      <a class="btn green" id="removeLink" href="https://pancakeswap.finance/v2/remove/BNB/0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5" target="_blank" rel="noopener">Remove Liquidity on PancakeSwap</a>
+    </div>
+  </section>
+
+  <footer>
+    QCOIN <span class="mono">0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5</span><br>
+    PancakeSwap V2 router <span class="mono">0x10ED43C718714eb63d5aA57B78B54704E256024E</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var TOKEN = "0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5";
+  var HOLDER = "0x2C4e278BFBe5fF724C071BdDA8bD69D5B901C066";
+  var ROUTER = "0x10ED43C718714eb63d5aA57B78B54704E256024E";
+  var FACTORY = "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73";
+  var WBNB = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c";
+  var USDT = "0x55d398326f99059fF775485246999027B3197955";
+  var CHAIN_HEX = "0x38";
+  var RPCS = ["https://bsc-dataseed.bnbchain.org", "https://bsc-dataseed.binance.org", "https://bsc-rpc.publicnode.com"];
+  var TARGET_USD = 15;
+  var GAS_RESERVE = 1000000000000000n; // 0.001 BNB
+  var STORED_PRICE = 462.40; // USD per BNB, saved 29 Dec 2026 (used only if live price fails)
+  var PCS_ADD = "https://pancakeswap.finance/v2/add/BNB/" + TOKEN;
+  var ZERO = "0x0000000000000000000000000000000000000000";
+
+  // Function selectors
+  var SEL = {
+    balanceOf: "0x70a08231",
+    allowance: "0xdd62ed3e",
+    approve: "0x095ea7b3",
+    getPair: "0xe6a43905",
+    getReserves: "0x0902f1ac",
+    getAmountsOut: "0xd06ca61f",
+    addLiquidityETH: "0xf305d719"
+  };
+
+  var state = {
+    provider: null, providers: [], account: null, chainId: null,
+    bnbBal: null, qBal: null, allowance: null,
+    price: STORED_PRICE, priceLive: false,
+    pair: null, pairHasLiquidity: false,
+    bnbTouched: false, busy: false, approvedFor: null, done: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function lc(a) { return (a || "").toLowerCase(); }
+  function short(a) { return a ? a.slice(0, 6) + "…" + a.slice(-4) : "—"; }
+
+  // ---------- number helpers (18 decimals, BigInt) ----------
+  function parseUnits(str) {
+    str = String(str == null ? "" : str).trim().replace(/,/g, "");
+    if (!/^\d*\.?\d*$/.test(str) || str === "" || str === ".") return null;
+    var parts = str.split(".");
+    var whole = parts[0] || "0";
+    var frac = (parts[1] || "");
+    if (frac.length > 18) frac = frac.slice(0, 18);
+    while (frac.length < 18) frac += "0";
+    return BigInt(whole) * 10n ** 18n + BigInt(frac || "0");
+  }
+  function formatUnits(v, maxFrac) {
+    if (v == null) return "—";
+    var neg = v < 0n; if (neg) v = -v;
+    var s = v.toString().padStart(19, "0");
+    var w = s.slice(0, -18), f = s.slice(-18);
+    if (maxFrac != null) f = f.slice(0, maxFrac);
+    f = f.replace(/0+$/, "");
+    return (neg ? "-" : "") + w.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (f ? "." + f : "");
+  }
+  function toInput(v, maxFrac) {
+    var s = v.toString().padStart(19, "0");
+    var w = s.slice(0, -18), f = s.slice(-18, -18 + maxFrac).replace(/0+$/, "");
+    return w + (f ? "." + f : "");
+  }
+  function fmtUsd(x) {
+    if (!isFinite(x)) return "—";
+    if (x === 0) return "$0";
+    if (x >= 0.01) return "$" + x.toFixed(2);
+    return "$" + x.toPrecision(3);
+  }
+  function bigToNumber(v) { return Number(v) / 1e18; }
+
+  // ---------- ABI encoding ----------
+  function padAddr(a) { return lc(a).replace(/^0x/, "").padStart(64, "0"); }
+  function padUint(v) { return BigInt(v).toString(16).padStart(64, "0"); }
+  function word(hex, i) { return hex.slice(2 + i * 64, 2 + (i + 1) * 64); }
+  function wordBig(hex, i) { var w = word(hex, i); return w ? BigInt("0x" + w) : 0n; }
+  function wordAddr(hex, i) { return "0x" + word(hex, i).slice(24); }
+
+  function encodeApprove(spender, amount) { return SEL.approve + padAddr(spender) + padUint(amount); }
+  function encodeAddLiquidityETH(token, amountTokenDesired, amountTokenMin, amountETHMin, to, deadline) {
+    return SEL.addLiquidityETH + padAddr(token) + padUint(amountTokenDesired) + padUint(amountTokenMin) + padUint(amountETHMin) + padAddr(to) + padUint(deadline);
+  }
+  function encodeGetAmountsOut(amountIn, path) {
+    var d = SEL.getAmountsOut + padUint(amountIn) + padUint(64) + padUint(path.length);
+    for (var i = 0; i < path.length; i++) d += padAddr(path[i]);
+    return d;
+  }
+
+  // ---------- RPC reads (public BNB Smart Chain nodes) ----------
+  var rpcIdx = 0;
+  function rpc(method, params) {
+    var tries = 0;
+    function attempt() {
+      var url = RPCS[rpcIdx % RPCS.length];
+      return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }) })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (j) { if (j.error) throw new Error(j.error.message || "RPC error"); return j.result; })
+        .catch(function (e) {
+          tries++; rpcIdx++;
+          if (tries < RPCS.length * 2) return attempt();
+          throw e;
+        });
+    }
+    return attempt();
+  }
+  function call(to, data) { return rpc("eth_call", [{ to: to, data: data }, "latest"]); }
+
+  function readBalances() {
+    if (!state.account) return Promise.resolve();
+    return Promise.all([
+      rpc("eth_getBalance", [state.account, "latest"]),
+      call(TOKEN, SEL.balanceOf + padAddr(state.account)),
+      call(TOKEN, SEL.allowance + padAddr(state.account) + padAddr(ROUTER))
+    ]).then(function (r) {
+      state.bnbBal = BigInt(r[0]);
+      state.qBal = wordBig(r[1], 0);
+      state.allowance = wordBig(r[2], 0);
+    });
+  }
+
+  function readPrice() {
+    return call(ROUTER, encodeGetAmountsOut(10n ** 18n, [WBNB, USDT])).then(function (hex) {
+      // returns uint[]: offset, length, amounts[0], amounts[1]
+      var len = wordBig(hex, 1);
+      if (len < 2n) throw new Error("bad quote");
+      var usdt = wordBig(hex, 2 + Number(len) - 1);
+      var p = bigToNumber(usdt);
+      if (!(p > 1 && p < 100000)) throw new Error("bad price");
+      state.price = p; state.priceLive = true;
+    }).catch(function () {
+      state.price = STORED_PRICE; state.priceLive = false;
+    });
+  }
+
+  function readPair() {
+    return call(FACTORY, SEL.getPair + padAddr(TOKEN) + padAddr(WBNB)).then(function (hex) {
+      var pair = wordAddr(hex, 0);
+      state.pair = lc(pair) === ZERO ? null : pair;
+      if (!state.pair) { state.pairHasLiquidity = false; return; }
+      return call(state.pair, SEL.getReserves).then(function (r) {
+        state.pairHasLiquidity = wordBig(r, 0) > 0n || wordBig(r, 1) > 0n;
+      });
+    });
+  }
+
+  // ---------- wallet discovery (EIP-6963 + window.ethereum) ----------
+  function discover() {
+    return new Promise(function (resolve) {
+      var found = [];
+      function add(p, name) {
+        if (!p || found.some(function (f) { return f.provider === p; })) return;
+        found.push({ provider: p, name: name || "Wallet" });
+      }
+      function onAnnounce(ev) { if (ev.detail && ev.detail.provider) add(ev.detail.provider, ev.detail.info && ev.detail.info.name); }
+      window.addEventListener("eip6963:announceProvider", onAnnounce);
+      try { window.dispatchEvent(new Event("eip6963:requestProvider")); } catch (e) {}
+      setTimeout(function () {
+        var eth = window.ethereum;
+        if (eth) {
+          if (Array.isArray(eth.providers)) eth.providers.forEach(function (p) { add(p, walletName(p)); });
+          add(eth, walletName(eth));
+        }
+        resolve(found);
+      }, 350);
+    });
+  }
+  function walletName(p) {
+    if (!p) return "Wallet";
+    if (p.isMetaMask) return "MetaMask";
+    if (p.isTrust || p.isTrustWallet) return "Trust Wallet";
+    if (p.isCoinbaseWallet) return "Coinbase Wallet";
+    return "Browser wallet";
+  }
+
+  function wreq(method, params) { return state.provider.request({ method: method, params: params || [] }); }
+
+  function normChain(c) { if (c == null) return null; try { return "0x" + BigInt(c).toString(16); } catch (e) { return String(c).toLowerCase(); } }
+
+  function isReject(e) {
+    if (!e) return false;
+    var c = e.code != null ? e.code : (e.data && e.data.code);
+    if (c === 4001 || c === "ACTION_REJECTED") return true;
+    return /reject|denied|cancel/i.test(e.message || "");
+  }
+  function errMsg(e) {
+    if (isReject(e)) return "You cancelled in your wallet. Nothing was changed.";
+    var m = (e && (e.message || (e.data && e.data.message))) || "Something went wrong.";
+    return String(m).slice(0, 220);
+  }
+
+  function setStatus(id, msg, kind, spin) {
+    var el = $(id);
+    if (!msg) { el.className = "status"; el.textContent = ""; return; }
+    el.className = "status show " + (kind || "info");
+    el.innerHTML = "";
+    if (spin) { var s = document.createElement("span"); s.className = "spin"; el.appendChild(s); }
+    el.appendChild(document.createTextNode(msg));
+  }
+
+  // ---------- connect ----------
+  function useProvider(p) {
+    state.provider = p;
+    if (p.on) {
+      p.on("accountsChanged", function (a) { state.account = a && a[0] ? a[0] : null; state.approvedFor = null; afterAccountChange(); });
+      p.on("chainChanged", function (c) { state.chainId = normChain(c); refreshAll(); });
+    }
+    return wreq("eth_requestAccounts").then(function (a) {
+      state.account = a && a[0] ? a[0] : null;
+      return wreq("eth_chainId");
+    }).then(function (c) {
+      state.chainId = normChain(c);
+      if (state.chainId !== CHAIN_HEX && isHolder()) return ensureChain().catch(function () {});
+    }).then(refreshAll);
+  }
+
+  function ensureChain() {
+    return wreq("wallet_switchEthereumChain", [{ chainId: CHAIN_HEX }]).catch(function (e) {
+      if (e && (e.code === 4902 || (e.data && e.data.originalError && e.data.originalError.code === 4902))) {
+        return wreq("wallet_addEthereumChain", [{
+          chainId: CHAIN_HEX, chainName: "BNB Smart Chain",
+          nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+          rpcUrls: ["https://bsc-dataseed.bnbchain.org"], blockExplorerUrls: ["https://bscscan.com"]
+        }]);
+      }
+      throw e;
+    }).then(function () { return wreq("eth_chainId"); }).then(function (c) { state.chainId = normChain(c); });
+  }
+
+  function connect() {
+    setStatus("connectStatus", "Looking for your wallet…", "info", true);
+    discover().then(function (list) {
+      state.providers = list;
+      if (!list.length) { $("noWallet").hidden = false; setStatus("connectStatus", ""); return; }
+      if (list.length === 1) return useProvider(list[0].provider).then(function () { setStatus("connectStatus", ""); });
+      var box = $("walletList");
+      box.innerHTML = "";
+      list.forEach(function (w) {
+        var b = document.createElement("button");
+        b.className = "secondary"; b.textContent = "Use " + w.name;
+        b.addEventListener("click", function () {
+          box.classList.add("hidden");
+          useProvider(w.provider).then(function () { setStatus("connectStatus", ""); }).catch(function (e) { setStatus("connectStatus", errMsg(e), "err"); });
+        });
+        box.appendChild(b);
+      });
+      box.classList.remove("hidden");
+      setStatus("connectStatus", "Choose your wallet.", "info");
+    }).catch(function (e) { setStatus("connectStatus", errMsg(e), "err"); render(); });
+  }
+
+  function isHolder() { return !!state.account && lc(state.account) === lc(HOLDER); }
+
+  function afterAccountChange() { refreshAll(); }
+
+  function refreshAll() {
+    var jobs = [readPrice(), readPair().catch(function () {})];
+    if (state.account) jobs.push(readBalances().catch(function () {}));
+    return Promise.all(jobs).then(function () {
+      if (!state.bnbTouched) prefillBnb();
+      render();
+    });
+  }
+
+  function prefillBnb() {
+    // BNB worth about $15, rounded to 6 decimals
+    var bnb = TARGET_USD / state.price;
+    var v = BigInt(Math.round(bnb * 1e6)) * 10n ** 12n;
+    $("bAmt").value = toInput(v, 6);
+  }
+
+  // ---------- amounts ----------
+  function amounts() {
+    return { q: parseUnits($("qAmt").value), b: parseUnits($("bAmt").value) };
+  }
+
+  function render() {
+    var connected = !!state.account;
+    var holder = isHolder();
+    var onBsc = state.chainId === CHAIN_HEX;
+    $("connectBtn").textContent = connected ? "Wallet Connected" : "Connect Wallet";
+    $("connectBtn").disabled = connected;
+    $("walletInfo").classList.toggle("hidden", !connected);
+    $("connectCard").classList.toggle("done", connected && holder && onBsc);
+    if (connected) {
+      $("acctText").textContent = state.account;
+      $("netText").innerHTML = onBsc ? '<span class="pill ok">BNB Smart Chain</span>' : '<span class="pill warn">Wrong network</span>';
+      $("bnbBalText").textContent = state.bnbBal == null ? "…" : formatUnits(state.bnbBal, 6) + " BNB" + (state.bnbBal != null ? " (~" + fmtUsd(bigToNumber(state.bnbBal) * state.price) + ")" : "");
+      $("qBalText").textContent = state.qBal == null ? "…" : formatUnits(state.qBal, 2) + " QCOIN";
+    }
+    $("switchBtn").classList.toggle("hidden", !(connected && !onBsc));
+    $("wrongWallet").classList.toggle("hidden", !(connected && !holder));
+
+    // price
+    $("priceText").textContent = "$" + state.price.toFixed(2) + (state.priceLive ? " (live)" : " (saved price, live price not available)");
+    $("suggestNote").textContent = "The BNB amount starts at about $" + TARGET_USD + ". You can change both amounts.";
+
+    var a = amounts();
+    var okQ = a.q != null && a.q > 0n;
+    var okB = a.b != null && a.b > 0n;
+    if (okB) $("bnbUsdText").textContent = formatUnits(a.b, 6) + " BNB (~" + fmtUsd(bigToNumber(a.b) * state.price) + ")"; else $("bnbUsdText").textContent = "—";
+    if (okB && okQ) {
+      var priceBnb = bigToNumber(a.b) / bigToNumber(a.q);
+      var priceUsd = priceBnb * state.price;
+      $("startPriceText").textContent = "1 QCOIN = " + fmtUsd(priceUsd) + " (" + priceBnb.toExponential(3) + " BNB)";
+    } else $("startPriceText").textContent = "—";
+
+    // pool status
+    if (state.pair && state.pairHasLiquidity) { $("pairText").innerHTML = '<span class="pill warn">Pool already exists</span>'; }
+    else if (state.pair) { $("pairText").innerHTML = '<span class="pill gold">Empty pool exists</span>'; }
+    else { $("pairText").innerHTML = '<span class="pill ok">No pool yet</span>'; }
+    $("pairWarn").classList.toggle("hidden", !(state.pair && state.pairHasLiquidity));
+
+    // BNB warnings
+    var bw = [];
+    if (!okB) bw.push("Please enter how much BNB to put in the pool.");
+    if (connected && holder && state.bnbBal != null && okB) {
+      if (state.bnbBal < a.b) {
+        bw.push("Not enough BNB. You have " + formatUnits(state.bnbBal, 6) + " BNB, but the pool needs " + formatUnits(a.b, 6) + " BNB plus a little for fees.");
+      } else if (state.bnbBal < a.b + GAS_RESERVE) {
+        bw.push("Too little BNB left for fees. Keep at least 0.001 BNB in your wallet for network fees. Lower the BNB amount or add a little more BNB.");
+      }
+    } else if (connected && holder && state.bnbBal != null && state.bnbBal < GAS_RESERVE) {
+      bw.push("Keep at least 0.001 BNB in your wallet for network fees.");
+    }
+    $("bnbWarn").textContent = bw.join(" ");
+    $("bnbWarn").classList.toggle("hidden", !bw.length);
+
+    var qw = [];
+    if (!okQ) qw.push("Please enter how much QCOIN to put in the pool.");
+    if (connected && holder && state.qBal != null && okQ && state.qBal < a.q) qw.push("Not enough QCOIN. You have " + formatUnits(state.qBal, 2) + " QCOIN.");
+    $("qWarn").textContent = qw.join(" ");
+    $("qWarn").classList.toggle("hidden", !qw.length);
+
+    var base = connected && holder && onBsc && okQ && okB && !state.busy && !state.done && !(state.pair && state.pairHasLiquidity);
+    var fundsOk = true;
+    if (state.bnbBal != null && okB && state.bnbBal < a.b + GAS_RESERVE) fundsOk = false;
+    if (state.qBal != null && okQ && state.qBal < a.q) fundsOk = false;
+    var approved = okQ && state.allowance != null && state.allowance >= a.q;
+    $("approveBtn").disabled = !(base && fundsOk) || approved;
+    $("approveBtn").textContent = approved ? "Step A: QCOIN Allowed ✓" : "Step A: Allow QCOIN";
+    $("addBtn").disabled = !(base && fundsOk && approved);
+    if (state.done) { $("addBtn").textContent = "Pool Opened ✓"; $("approveBtn").disabled = true; }
+  }
+
+  // ---------- transactions ----------
+  function waitReceipt(hash) {
+    var start = Date.now();
+    function poll() {
+      return rpc("eth_getTransactionReceipt", [hash]).then(function (r) {
+        if (r && r.blockNumber) return r;
+        if (Date.now() - start > 5 * 60 * 1000) throw new Error("Still waiting for confirmation. Check the transaction on BscScan: https://bscscan.com/tx/" + hash);
+        return new Promise(function (res) { setTimeout(res, 2500); }).then(poll);
+      });
+    }
+    return poll();
+  }
+  function receiptOk(r) { return r && (r.status === "0x1" || r.status === 1 || r.status === "0x01"); }
+
+  function guardPair() {
+    return readPair().then(function () {
+      if (state.pair && state.pairHasLiquidity) {
+        render();
+        throw new Error("STOPPED: A QCOIN pool with money in it already exists. Nothing was sent. Please check it on PancakeSwap first: " + PCS_ADD);
+      }
+    });
+  }
+
+  function preflight() {
+    if (!state.provider || !state.account) throw new Error("Please connect your wallet first.");
+    if (!isHolder()) throw new Error("This is not the QCOIN wallet. Switch to 0x2C4e…C066.");
+    return wreq("eth_chainId").then(function (c) {
+      state.chainId = normChain(c);
+      if (state.chainId !== CHAIN_HEX) throw new Error("Please switch your wallet to BNB Smart Chain first.");
+      var a = amounts();
+      if (a.q == null || a.q <= 0n || a.b == null || a.b <= 0n) throw new Error("Please enter valid amounts.");
+      return readBalances();
+    }).then(guardPair);
+  }
+
+  function approve() {
+    if (state.busy) return;
+    state.busy = true; render();
+    setStatus("actionStatus", "Checking the pool…", "info", true);
+    var a;
+    Promise.resolve().then(preflight).then(function () {
+      a = amounts();
+      if (state.qBal < a.q) throw new Error("Not enough QCOIN in this wallet.");
+      if (state.allowance >= a.q) { setStatus("actionStatus", "QCOIN is already allowed. Go to Step B.", "ok"); return null; }
+      setStatus("actionStatus", "Step A: Confirm in your wallet to allow exactly " + formatUnits(a.q, 2) + " QCOIN.", "info", true);
+      return wreq("eth_sendTransaction", [{ from: state.account, to: TOKEN, data: encodeApprove(ROUTER, a.q), value: "0x0" }]).then(function (hash) {
+        setStatus("actionStatus", "Step A: Waiting for confirmation…", "info", true);
+        return waitReceipt(hash);
+      }).then(function (rcpt) {
+        if (!receiptOk(rcpt)) throw new Error("Step A failed on the network. No pool was opened. Please try again.");
+        return readBalances();
+      }).then(function () {
+        if (state.allowance < a.q) throw new Error("The approval did not go through. Please try Step A again.");
+        setStatus("actionStatus", "Step A done. Now tap Step B to open the pool.", "ok");
+      });
+    }).catch(function (e) {
+      setStatus("actionStatus", errMsg(e), "err");
+    }).then(function () { state.busy = false; render(); });
+  }
+
+  function addLiquidity() {
+    if (state.busy) return;
+    state.busy = true; render();
+    setStatus("actionStatus", "Checking the pool…", "info", true);
+    var a, hash;
+    Promise.resolve().then(preflight).then(function () {
+      a = amounts();
+      if (state.allowance < a.q) throw new Error("Please do Step A first.");
+      if (state.qBal < a.q) throw new Error("Not enough QCOIN in this wallet.");
+      if (state.bnbBal < a.b + GAS_RESERVE) throw new Error("Not enough BNB. Keep at least 0.001 BNB for network fees.");
+      return rpc("eth_getBlockByNumber", ["latest", false]);
+    }).then(function (blk) {
+      var now = blk && blk.timestamp ? Number(BigInt(blk.timestamp)) : Math.floor(Date.now() / 1000);
+      var deadline = BigInt(now + 20 * 60);
+      var minQ = a.q * 99n / 100n;
+      var minB = a.b * 99n / 100n;
+      var data = encodeAddLiquidityETH(TOKEN, a.q, minQ, minB, HOLDER, deadline);
+      setStatus("actionStatus", "Step B: Confirm in your wallet to open the pool with " + formatUnits(a.b, 6) + " BNB and " + formatUnits(a.q, 2) + " QCOIN.", "info", true);
+      return wreq("eth_sendTransaction", [{ from: state.account, to: ROUTER, data: data, value: "0x" + a.b.toString(16) }]);
+    }).then(function (h) {
+      hash = h;
+      setStatus("actionStatus", "Step B: Waiting for confirmation…", "info", true);
+      return waitReceipt(h);
+    }).then(function (rcpt) {
+      if (!receiptOk(rcpt)) throw new Error("Step B failed on the network. The pool was not opened. Your BNB was not added (only the small network fee was used).");
+      return readPair();
+    }).then(function () {
+      state.done = true;
+      showSuccess(state.pair, hash);
+      setStatus("actionStatus", "Done. The pool is open.", "ok");
+      return readBalances().catch(function () {});
+    }).catch(function (e) {
+      setStatus("actionStatus", errMsg(e), "err");
+    }).then(function () { state.busy = false; render(); });
+  }
+
+  function showSuccess(pair, hash) {
+    $("successCard").classList.add("show");
+    $("pairAddrText").textContent = pair || "See transaction on BscScan";
+    $("scanPair").href = pair ? "https://bscscan.com/address/" + pair : "https://bscscan.com/tx/" + hash;
+    $("scanTx").href = "https://bscscan.com/tx/" + hash;
+    try { $("successCard").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  }
+
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(function () {});
+    return Promise.resolve();
+  }
+
+  function init() {
+    $("pageLinkText").textContent = location.host + location.pathname;
+    prefillBnb();
+    $("connectBtn").addEventListener("click", connect);
+    $("switchBtn").addEventListener("click", function () { ensureChain().then(refreshAll).catch(function (e) { setStatus("connectStatus", errMsg(e), "err"); }); });
+    $("approveBtn").addEventListener("click", approve);
+    $("addBtn").addEventListener("click", addLiquidity);
+    $("qAmt").addEventListener("input", render);
+    $("bAmt").addEventListener("input", function () { state.bnbTouched = true; render(); });
+    $("copyPair").addEventListener("click", function () { if (state.pair) copyText(state.pair); });
+    $("copyPageLink").addEventListener("click", function () { copyText(location.href); });
+
+    // If already connected before, show it without asking.
+    discover().then(function (list) {
+      state.providers = list;
+      if (!list.length) { $("noWallet").hidden = false; $("connectBtn").disabled = true; $("connectBtn").textContent = "Open in Your Wallet App"; }
+      else if (list.length === 1) {
+        state.provider = list[0].provider;
+        return list[0].provider.request({ method: "eth_accounts" }).then(function (a) {
+          if (a && a[0]) {
+            state.account = a[0];
+            var p = list[0].provider;
+            if (p.on) {
+              p.on("accountsChanged", function (acc) { state.account = acc && acc[0] ? acc[0] : null; afterAccountChange(); });
+              p.on("chainChanged", function (c) { state.chainId = normChain(c); refreshAll(); });
+            }
+            return p.request({ method: "eth_chainId" }).then(function (c) { state.chainId = normChain(c); });
+          }
+        }).catch(function () {});
+      }
+    }).then(refreshAll).catch(function () { refreshAll(); });
+    render();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+</body>
+</html>
