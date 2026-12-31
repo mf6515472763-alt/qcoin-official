@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
   <link rel="apple-touch-icon" href="./assets/qcoin-logo.png" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./market-whitepaper.css?v=20261231" />
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true">
@@ -35,7 +36,7 @@
         <a href="#architecture">Architecture</a>
         <a href="#tokenomics">Tokenomics</a>
         <a href="#compare">Compare</a>
-        <a href="#whitepaper">Whitepaper</a>
+        <a href="./whitepaper.html">Whitepaper</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#downloads">Apps</a>
         <a href="#faq">FAQ</a>
@@ -54,10 +55,11 @@
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <div class="container mobile-drawer-inner">
         <a href="#trade-qcoin" class="drawer-link">Trade QCOIN</a>
+        <a href="#live-market" class="drawer-link">Live QCOIN Market</a>
         <a href="#architecture" class="drawer-link">5-Pillar Architecture</a>
         <a href="#tokenomics" class="drawer-link">Tokenomics &amp; Calculator</a>
         <a href="#compare" class="drawer-link">Fee &amp; Feature Matrix</a>
-        <a href="#whitepaper" class="drawer-link">Official Whitepaper v2.0</a>
+        <a href="./whitepaper.html" class="drawer-link">Whitepaper &amp; Roadmap (English / اردو)</a>
         <a href="#roadmap" class="drawer-link">2026–2027 Roadmap</a>
         <a href="#downloads" class="drawer-link">App Showcase &amp; Downloads</a>
         <a href="#faq" class="drawer-link">FAQ</a>
@@ -192,6 +194,61 @@
             <li><strong>Safety:</strong> only use the contract address <code>0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5</code> on BNB Smart Chain (BEP-20). Check every character, because copycat tokens can use the same name. Never share your seed phrase or private key.</li>
             <li>Crypto trading is risky and you can lose money. <strong>Not financial advice.</strong> Do your own research.</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live QCOIN Market -->
+    <section class="section section-alt" id="live-market">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">PANCAKESWAP V2 &bull; QCOIN / USDT</span>
+          <h2>Live QCOIN Market</h2>
+          <p>Current market data and price chart for the QCOIN / USDT pool on BNB Smart Chain.</p>
+        </div>
+        <div class="telemetry-card market-wrap">
+          <div class="market-grid">
+            <div class="metric-box">
+              <span class="metric-label">Price</span>
+              <strong class="metric-val" data-market-price>Loading…</strong>
+              <span class="metric-sub" data-market-price-sub>Per QCOIN</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Liquidity</span>
+              <strong class="metric-val" data-market-liquidity>Loading…</strong>
+              <span class="metric-sub" data-market-liquidity-sub>Both sides of the pool</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">24h Volume</span>
+              <strong class="metric-val" data-market-volume>Loading…</strong>
+              <span class="metric-sub" data-market-volume-sub>Last 24 hours</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Holders</span>
+              <strong class="metric-val" data-market-holders>Loading…</strong>
+              <span class="metric-sub" data-market-holders-sub>Addresses holding QCOIN</span>
+            </div>
+          </div>
+          <div class="market-status">
+            <p data-market-status role="status" aria-live="polite">Loading live market data…</p>
+            <button class="market-refresh" type="button" data-market-refresh>Refresh</button>
+          </div>
+          <div class="market-chart-head">
+            <h3>QCOIN / USDT price chart</h3>
+            <div class="market-switch" role="group" aria-label="Chart provider">
+              <button type="button" data-chart-source="dexscreener" aria-pressed="true">DexScreener</button>
+              <button type="button" data-chart-source="geckoterminal" aria-pressed="false">GeckoTerminal</button>
+            </div>
+          </div>
+          <iframe class="market-chart" data-market-chart title="Live QCOIN / USDT price chart" src="https://dexscreener.com/bsc/0xf6d91c1e73f2f9124ea636b3eece4bba8e672ed9?embed=1&amp;loadChartSettings=0&amp;trades=0&amp;tabs=0&amp;info=0&amp;chartLeftToolbar=0&amp;chartTheme=dark&amp;theme=dark&amp;chartStyle=1&amp;chartType=usd&amp;interval=15" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <p class="market-note">If the chart does not appear, switch chart providers or open the links below. Market data comes from third parties and may be delayed. This is a small pool; not financial advice.</p>
+          <noscript><p class="market-note">Enable JavaScript to see live market data, or use the links below.</p></noscript>
+          <div class="market-actions">
+            <a class="btn btn-outline btn-sm" href="https://dexscreener.com/bsc/0xf6d91c1e73f2f9124ea636b3eece4bba8e672ed9" target="_blank" rel="noopener noreferrer">Open DexScreener</a>
+            <a class="btn btn-outline btn-sm" href="https://www.geckoterminal.com/bsc/pools/0xf6d91c1e73f2f9124ea636b3eece4bba8e672ed9" target="_blank" rel="noopener noreferrer">Open GeckoTerminal</a>
+            <a class="btn btn-outline btn-sm" href="https://bscscan.com/token/0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5#balances" target="_blank" rel="noopener noreferrer">View holders on BscScan</a>
+            <a class="btn btn-outline btn-sm" href="./whitepaper.html">Whitepaper (English / اردو)</a>
+          </div>
         </div>
       </div>
     </section>
@@ -506,6 +563,8 @@
             <button type="button" class="btn btn-primary btn-sm" id="wpPrintBtn">Print / Save Whitepaper PDF</button>
           </div>
         </div>
+
+        <p class="whitepaper-cta">Read the new <a class="text-link" href="./whitepaper.html">QCOIN whitepaper and roadmap in English and Urdu</a> for the current on-chain distribution of the QCOIN BEP-20 token.</p>
 
         <div class="wp-shell">
           <div class="wp-tabs" role="tablist" aria-label="Whitepaper Chapters">
@@ -878,5 +937,6 @@
 
   <script src="./app.js"></script>
   <script src="./wallet.js"></script>
+  <script src="./market.js?v=20261231" defer></script>
 </body>
 </html>
