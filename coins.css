@@ -1,0 +1,50 @@
+.coin-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:20px 0; }
+.coin-grid:has(> .coin-card:nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.coin-card, .coin-trade-grid .panel { min-width:0; }
+.coin-card { display:flex; flex-direction:column; gap:16px; padding:24px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); }
+.coin-head { display:flex; align-items:center; gap:16px; }
+.coin-head img { width:72px; height:72px; object-fit:contain; flex:none; }
+.coin-head div { display:flex; flex-direction:column; align-items:flex-start; min-width:0; }
+.coin-head h3 { margin:0; font-size:1.5rem; line-height:1.3; }
+.coin-name { color:var(--muted); font-size:.92rem; }
+.coin-card p { margin:0; color:var(--muted); font-size:.93rem; }
+.coin-facts { margin:0; display:grid; gap:8px; }
+.coin-facts > div { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:.9rem; }
+.coin-facts dt, .coin-contract > span { color:var(--muted); }
+.coin-facts dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+.coin-contract { display:flex; flex-direction:column; gap:6px; margin-top:auto; font-size:.82rem; }
+.coin-address { display:block; direction:ltr; unicode-bidi:isolate; text-align:left; overflow-wrap:anywhere; word-break:break-all; font-size:.8rem; line-height:1.7; padding:8px; user-select:all; }
+.coin-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.coin-actions > * { flex:0 1 auto; text-align:center; justify-content:center; white-space:normal; }
+.coin-card .coin-copy-status { font-size:.82rem; color:var(--emerald); }
+.coin-card .coin-copy-status:empty { display:none; }
+.coin-common { padding:18px 20px; border:1px solid var(--border-soft); border-radius:var(--radius); background:rgba(232,185,84,.05); margin:18px 0; }
+.coin-common p { margin:0 0 10px; }
+.coin-common p:last-child { margin:0; }
+.coin-note, .coin-card .coin-note { color:var(--muted); font-size:.9rem; line-height:1.7; }
+.coin-trade-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.coin-trade-grid h3 { margin-top:0; }
+.coin-pairs { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:16px 0; list-style:none; }
+.coin-pairs li { margin:0; padding:6px 12px; border:1px solid var(--border); border-radius:999px; color:var(--gold-bright); background:rgba(232,185,84,.08); font-size:.9rem; }
+.liquidity-v3 > :first-child { margin-top:0; }
+.liquidity-v3 a, .doc-main .coin-common a { color:var(--gold-bright); }
+.doc-main a.text-link, .doc-main .coin-address { overflow-wrap:anywhere; }
+.doc-main .coin-address { text-decoration:none; }
+.doc-main h3 { margin-top:24px; }
+.coin-steps { padding-inline-start:24px; }
+.coin-steps li + li { margin-top:10px; }
+#our-coins, #qexchange, #liquidity-locks { scroll-margin-top:90px; }
+html[lang="ur"] .coin-note { line-height:2.15; }
+html[lang="ur"] .coin-pairs { justify-content:flex-end; }
+html[lang="ur"] .coin-address { text-align:left; }
+@media (max-width:1100px) {
+ .coin-card { padding:18px; }
+}
+@media (max-width:960px) {
+ .coin-grid, .coin-grid:has(> .coin-card:nth-child(2):last-child), .coin-trade-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:480px) {
+ .coin-card { padding:16px; }
+ .coin-common { padding:14px; }
+ .coin-card .btn { flex:1 1 100%; }
+}

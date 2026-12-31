@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QCOIN — BEP-20 Token on BNB Smart Chain</title>
-  <meta name="description" content="Official website for QCOIN, a fixed-supply BEP-20 token on BNB Smart Chain. QChain is a public testnet and QExchange is a beta that uses demo funds." />
+  <meta name="description" content="Official website for QCOIN, a fixed-supply BEP-20 token on BNB Smart Chain. QChain is a public testnet and QExchange is a beta with a real on-chain order book and a separate demo mode." />
   <meta name="theme-color" content="#07090d" />
   <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/qcoin-logo.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
@@ -52,6 +52,7 @@
     }
     #trade-qcoin code { overflow-wrap: anywhere; }
   </style>
+  <link rel="stylesheet" href="./coins.css?v=20261231-v3" />
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true">
@@ -96,7 +97,9 @@
     <!-- Mobile Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <div class="container mobile-drawer-inner">
+        <a href="#our-coins" class="drawer-link">Our coins</a>
         <a href="#trade-qcoin" class="drawer-link">Trade QCOIN</a>
+        <a href="#qexchange" class="drawer-link">Trade on QExchange</a>
         <a href="./how-to-buy.html" class="drawer-link">How to Buy QCOIN (English / اردو)</a>
         <a href="#live-market" class="drawer-link">Live QCOIN Market</a>
         <a href="#architecture" class="drawer-link">Ecosystem Architecture</a>
@@ -128,7 +131,7 @@
             <h1>QCOIN &amp; QExchange &mdash; A <span class="text-gold">Fixed-Supply Token</span> on <span class="text-gold">BNB Smart Chain</span></h1>
 
           <p class="hero-sub">
-            QCOIN is a BEP-20 token with a fixed supply of <strong>100,000,000</strong>, tradable against USDT on PancakeSwap v2. Try the <strong>QChain public testnet</strong> or practise on <strong>QExchange</strong>, a beta that uses demo funds.
+            QCOIN is a BEP-20 token with a fixed supply of <strong>100,000,000</strong>, tradable against USDT on PancakeSwap v2. Trade QCOIN, QCN and QMEME on the <a class="text-link" href="#qexchange">QExchange order book</a>, or try the <strong>QChain public testnet</strong>.
           </p>
 
           <div class="stat-pills" role="list" aria-label="Key Facts">
@@ -136,7 +139,7 @@
             <div class="pill" role="listitem"><strong>0%</strong><span>QCOIN Token Tax</span></div>
             <div class="pill" role="listitem"><strong>BEP-20</strong><span>BNB Smart Chain</span></div>
             <div class="pill" role="listitem"><strong>Testnet</strong><span>QChain</span></div>
-            <div class="pill" role="listitem"><strong>Beta</strong><span>QExchange Demo</span></div>
+            <div class="pill" role="listitem"><strong>3</strong><span>Fixed-Supply Coins</span></div>
           </div>
 
             <div class="hero-cta">
@@ -176,11 +179,11 @@
                 <div class="metric-box">
                   <span class="metric-label">QExchange</span>
                   <strong class="metric-val">Beta Preview</strong>
-                  <span class="metric-sub">Demo funds, not real money</span>
+                  <span class="metric-sub">On-chain order book and separate demo mode</span>
                 </div>
                 <div class="metric-box">
                   <span class="metric-label">Verified Trader Bonus</span>
-                  <strong class="metric-val text-gold">500 QUSDT</strong>
+                  <strong class="metric-val text-gold">500 USDT (demo)</strong>
                   <span class="metric-sub">Trading only, beta</span>
                 </div>
               </div>
@@ -233,7 +236,7 @@
               </div>
             </div>
           <ul style="margin:16px 0 0;padding-left:18px;line-height:1.7">
-            <li>This is a <strong>small pool</strong>, and its <strong>liquidity is locked until Dec 31, 2027</strong> (<a href="https://bscscan.com/tx/0x050c96fc0021eaf8aca3a243c1df5a9acfb1326bc00a0bf4336f62932184c58d" target="_blank" rel="noopener">PinkSale lock #2136112</a>). Even small trades can move the price a lot.</li>
+            <li>This is a <strong>small pool</strong>, and its <strong>liquidity is locked until Dec 31, 2027</strong> (<a class="text-link" href="https://www.pinksale.finance/pinklock/bsc/record/2136112" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">PinkLock #2136112</bdi></a> and <a class="text-link" href="https://www.pinksale.finance/pinklock/bsc/record/2136182" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">PinkLock #2136182</bdi></a>). Even small trades can move the price a lot.</li>
             <li><strong>Safety:</strong> only use the contract address <code>0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5</code> on BNB Smart Chain (BEP-20). Check every character, because copycat tokens can use the same name. Never share your seed phrase or private key.</li>
             <li>Crypto trading is risky and you can lose money. <strong>Not financial advice.</strong> Do your own research.</li>
           </ul>
@@ -242,6 +245,117 @@
     </section>
 
     <!-- Live QCOIN Market -->
+    <!-- Our coins -->
+    <section class="section section-alt" id="our-coins" aria-labelledby="our-coins-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">BNB SMART CHAIN</span>
+          <h2 id="our-coins-title">Our coins</h2>
+          <p>QCOIN, QCN and QMEME are three separate fixed-supply tokens.</p>
+        </div>
+        <div class="coin-grid"><article class="coin-card" id="coin-qcoin">
+ <div class="coin-head">
+  <img src="./assets/qcoin-256.png" alt="QCOIN logo" width="72" height="72" loading="lazy" decoding="async" />
+  <div><h3>QCOIN</h3><span class="coin-name" dir="ltr">QCoin</span></div>
+ </div>
+ <p>Tradable on QExchange and in the PancakeSwap v2 QCOIN/USDT pool.</p>
+ <dl class="coin-facts">
+  <div><dt>Fixed supply</dt><dd><bdi dir="ltr">100,000,000</bdi></dd></div>
+  <div><dt>Network</dt><dd>BNB Smart Chain (BEP-20)</dd></div>
+  <div><dt>Decimals</dt><dd>18</dd></div>
+ </dl>
+ <div class="coin-contract"><span>Contract address</span><code class="coin-address" dir="ltr">0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5</code></div>
+ <div class="coin-actions">
+  <button type="button" class="btn btn-outline btn-sm" data-copy-coin="0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5" data-symbol="QCOIN" aria-label="Copy QCOIN">Copy address</button>
+  <a class="btn btn-outline btn-sm" href="https://bscscan.com/token/0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5" target="_blank" rel="noopener noreferrer">View on BscScan</a>
+ </div>
+ <p class="coin-copy-status" role="status" aria-live="polite"></p>
+ <p class="coin-verified"><a class="text-link" href="https://bscscan.com/token/0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5#code" target="_blank" rel="noopener noreferrer">Verified source on BscScan</a></p>
+</article><article class="coin-card" id="coin-qcn">
+ <div class="coin-head">
+  <img src="./assets/qcn-256.png" alt="QCN logo" width="72" height="72" loading="lazy" decoding="async" />
+  <div><h3>QCN</h3><span class="coin-name" dir="ltr">QChain</span></div>
+ </div>
+ <p>A token on BNB Smart Chain, separate from test coins on the QChain public testnet.</p>
+ <dl class="coin-facts">
+  <div><dt>Fixed supply</dt><dd><bdi dir="ltr">21,000,000</bdi></dd></div>
+  <div><dt>Network</dt><dd>BNB Smart Chain (BEP-20)</dd></div>
+  <div><dt>Decimals</dt><dd>18</dd></div>
+ </dl>
+ <div class="coin-contract"><span>Contract address</span><code class="coin-address" dir="ltr">0xf5e36EE1b60b72d8806Df3b692e4fdb7937137DF</code></div>
+ <div class="coin-actions">
+  <button type="button" class="btn btn-outline btn-sm" data-copy-coin="0xf5e36EE1b60b72d8806Df3b692e4fdb7937137DF" data-symbol="QCN" aria-label="Copy QCN">Copy address</button>
+  <a class="btn btn-outline btn-sm" href="https://bscscan.com/token/0xf5e36EE1b60b72d8806Df3b692e4fdb7937137DF" target="_blank" rel="noopener noreferrer">View on BscScan</a>
+ </div>
+ <p class="coin-copy-status" role="status" aria-live="polite"></p>
+ <p class="coin-verified"><a class="text-link" href="https://repo.sourcify.dev/56/0xf5e36EE1b60b72d8806Df3b692e4fdb7937137DF" target="_blank" rel="noopener noreferrer">Verified source on Sourcify</a></p>
+</article><article class="coin-card" id="coin-qmeme">
+ <div class="coin-head">
+  <img src="./assets/qmeme-256.png" alt="QMEME logo" width="72" height="72" loading="lazy" decoding="async" />
+  <div><h3>QMEME</h3><span class="coin-name" dir="ltr">QChain Meme</span></div>
+ </div>
+ <p>A meme token on BNB Smart Chain.</p>
+ <dl class="coin-facts">
+  <div><dt>Fixed supply</dt><dd><bdi dir="ltr">1,000,000,000,000</bdi></dd></div>
+  <div><dt>Network</dt><dd>BNB Smart Chain (BEP-20)</dd></div>
+  <div><dt>Decimals</dt><dd>18</dd></div>
+ </dl>
+ <div class="coin-contract"><span>Contract address</span><code class="coin-address" dir="ltr">0xCf372e001fd0f001b57Af53F78daE466f4Bd484A</code></div>
+ <div class="coin-actions">
+  <button type="button" class="btn btn-outline btn-sm" data-copy-coin="0xCf372e001fd0f001b57Af53F78daE466f4Bd484A" data-symbol="QMEME" aria-label="Copy QMEME">Copy address</button>
+  <a class="btn btn-outline btn-sm" href="https://bscscan.com/token/0xCf372e001fd0f001b57Af53F78daE466f4Bd484A" target="_blank" rel="noopener noreferrer">View on BscScan</a>
+ </div>
+ <p class="coin-copy-status" role="status" aria-live="polite"></p>
+ <p class="coin-verified"><a class="text-link" href="https://repo.sourcify.dev/56/0xCf372e001fd0f001b57Af53F78daE466f4Bd484A" target="_blank" rel="noopener noreferrer">Verified source on Sourcify</a></p>
+</article></div>
+        <div class="coin-common"><p><strong>All three tokens are on BNB Smart Chain (BEP-20).</strong> Each has a fixed supply, <strong>no owner, no minting and no token tax</strong>. The QCOIN contract source is verified on BscScan; the QCN and QMEME contract sources are verified on Sourcify. Source verification is not an independent security audit.</p><p class="coin-note">BNB Smart Chain network fees, paid in BNB, still apply. PancakeSwap charges its own trading fees. Always compare the full contract address before importing or buying a token, because copycat tokens can use the same name.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="qexchange" aria-labelledby="qexchange-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">REAL ON-CHAIN TRADING</span>
+          <h2 id="qexchange-title">Trade on QExchange</h2>
+          <p>Buy and sell QCOIN, QCN and QMEME from your own wallet on BNB Smart Chain.</p>
+        </div>
+        <div class="coin-trade-grid">
+          <div class="panel">
+            <h3>QExchange order book</h3>
+            <p>QExchange offers a non-custodial on-chain order book where anyone can post buy or sell orders and fill existing orders. The smart contract holds the tokens for an open order. Only the wallet that placed the order can cancel it and receive the unfilled remainder back.</p>
+            <ul class="coin-pairs" dir="ltr"><li>QCOIN/USDT</li><li>QCN/USDT</li><li>QMEME/USDT</li><li>QCOIN/QCN</li></ul>
+            <p class="coin-note">Order book contract:</p>
+            <p><a class="text-link" href="https://bscscan.com/address/0x953106E2D100F262d5fD16441bc91252933F2c7E" target="_blank" rel="noopener noreferrer"><code class="coin-address" dir="ltr">0x953106E2D100F262d5fD16441bc91252933F2c7E</code></a></p>
+            <p class="coin-note">A trade needs an available order. Order Book trades use real funds; QExchange also has a separate demo mode whose funds are not real money.</p>
+            <div class="coin-actions"><a class="btn btn-primary" href="https://qexchange.onrender.com" target="_blank" rel="noopener noreferrer">Trade on QExchange</a><a class="btn btn-outline" href="./how-to-buy.html#qcn-qmeme">How to import and buy</a></div>
+          </div>
+          <div class="panel">
+            <h3>PancakeSwap v2: QCOIN / USDT</h3>
+            <p>QCOIN can also be bought and sold against USDT in the PancakeSwap v2 QCOIN/USDT pool.</p>
+            <p class="coin-note">Pool: <a class="text-link" href="https://bscscan.com/address/0xf6D91C1E73f2F9124eA636B3EeCE4BBA8e672ED9" target="_blank" rel="noopener noreferrer"><code class="coin-address" dir="ltr">0xf6D91C1E73f2F9124eA636B3EeCE4BBA8e672ED9</code></a></p>
+            <p class="coin-note">This is a small pool. Even small trades can move the price a lot. <a class="text-link" href="#live-market">See the live QCOIN market</a> for current data.</p>
+            <div class="coin-actions"><a class="btn btn-outline" href="https://pancakeswap.finance/swap?chain=bsc&amp;inputCurrency=0x55d398326f99059fF775485246999027B3197955&amp;outputCurrency=0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5" target="_blank" rel="noopener noreferrer">Swap QCOIN on PancakeSwap</a><a class="btn btn-outline" href="./pool.html">Pool details</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="liquidity-locks" aria-labelledby="liquidity-locks-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">PANCAKESWAP V2 &bull; QCOIN / USDT</span>
+          <h2 id="liquidity-locks-title">Locked liquidity</h2>
+        </div>
+        <div class="panel"><div class="liquidity-v3">
+<p><strong>100% of the current LP tokens issued to the liquidity provider of the PancakeSwap v2 QCOIN/USDT pool are locked on PinkLock until <strong>December 31, 2027</strong>, in two locks.</strong></p>
+<div class="coin-actions"><a class="btn btn-outline btn-sm" href="https://www.pinksale.finance/pinklock/bsc/record/2136112" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">PinkLock #2136112</bdi></a><a class="btn btn-outline btn-sm" href="https://www.pinksale.finance/pinklock/bsc/record/2136182" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">PinkLock #2136182</bdi></a></div>
+<p class="coin-note">Both locks end on December 31, 2027 at 18:15 PKT (UTC+5). PancakeSwap itself holds a very small amount of additional LP tokens from its protocol fees, and the pool retains a tiny amount of minimum liquidity that cannot be withdrawn.</p>
+<p class="coin-note">The locks apply only to this QCOIN/USDT pool. They do not lock the creator's tokens, fix the price or prevent people from buying or selling.</p>
+</div><p class="coin-note"><a class="text-link" href="#live-market">View current pool liquidity in the live market</a></p></div>
+      </div>
+    </section>
+
+    <!-- Live market -->
     <section class="section section-alt" id="live-market">
       <div class="container">
         <div class="section-head">
@@ -365,10 +479,10 @@
             </div>
               <div class="pillar-tag">QEXCHANGE &bull; BETA</div>
               <h3>QExchange Beta</h3>
-              <p>QExchange is a beta application for practising trades with demo funds. Demo funds are not real money.</p>
+              <p>QExchange is a beta application with a real on-chain order book for QCOIN, QCN and QMEME, plus a separate demo mode. Demo funds are not real money.</p>
               <ul class="pillar-list">
-                <li>Every Spot and Futures pair is quoted and settled in QUSDT</li>
-                <li>Verified accounts receive a 500 QUSDT Welcome Trading Bonus, usable only for trading</li>
+                <li>Order book pairs: QCOIN/USDT, QCN/USDT, QMEME/USDT and QCOIN/QCN</li>
+                <li>Verified accounts receive a 500 USDT (demo) Welcome Trading Bonus, usable only for trading</li>
                 <li>QCOIN's real market price is shown for information</li>
               </ul>
           </article>
@@ -468,7 +582,7 @@
             <h3>Liquidity Lock</h3>
             <ul class="tf-list">
               <li><strong>PancakeSwap v2 QCOIN/USDT pool</strong> opened on Dec 31, 2026 with 10,000,000 QCOIN and 15 USDT.</li>
-              <li><strong>LP tokens locked on PinkLock V2</strong> (lock ID 2136112) until <strong>Dec 31, 2027</strong>. <a class="text-link" href="https://bscscan.com/tx/0x050c96fc0021eaf8aca3a243c1df5a9acfb1326bc00a0bf4336f62932184c58d" target="_blank" rel="noopener noreferrer">View lock transaction</a>.</li>
+              <li>100% of the current LP tokens issued to the liquidity provider of the PancakeSwap v2 QCOIN/USDT pool are locked on PinkLock until <strong>December 31, 2027</strong>, in two locks. <a class="text-link" href="https://www.pinksale.finance/pinklock/bsc/record/2136112" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">PinkLock #2136112</bdi></a> and <a class="text-link" href="https://www.pinksale.finance/pinklock/bsc/record/2136182" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">PinkLock #2136182</bdi></a>. <a class="text-link" href="#liquidity-locks">Lock details</a>.</li>
               <li>The lock covers only the locked liquidity provider tokens, not the creator's QCOIN. Buying and selling remain possible while it is locked.</li>
               <li>This is a small pool. Even small trades can move the price a lot. The lock does not fix or support the price.</li>
             </ul>
@@ -511,7 +625,7 @@
             <div class="metric-box">
               <span class="metric-label">QExchange</span>
               <strong class="metric-val">Beta</strong>
-              <span class="metric-sub">Demo funds only, not real money.</span>
+              <span class="metric-sub">Real on-chain order book; separate demo mode.</span>
             </div>
           </div>
         </div>
@@ -552,7 +666,8 @@
                 <li>QCOIN BEP-20 token deployed on BNB Smart Chain, source verified (Dec 29)</li>
                 <li>First PancakeSwap v2 QCOIN/USDT pool opened (Dec 31), with LP tokens locked until Dec 31, 2027</li>
                 <li>QChain public testnet available; QChain Wallet Android app in internal testing</li>
-                <li>QExchange beta available with demo funds</li>
+                <li>QCN and QMEME deployed on BNB Smart Chain; QExchange order book available with four pairs (Dec 31)</li>
+                <li>QExchange beta also offers a separate demo mode</li>
               </ul>
             </div>
 
@@ -604,7 +719,7 @@
           <div>
             <span class="section-kicker">TESTING &amp; BETA SCREENS</span>
             <h2>App Showcase</h2>
-            <p>These screenshots show earlier versions of <strong>QExchange (beta)</strong> and <strong>QChain Wallet (Android, internal testing)</strong>. They are for illustration; QExchange uses demo funds and QChain is a public testnet. Click any screenshot to inspect it.</p>
+            <p>These screenshots show earlier versions of <strong>QExchange (beta)</strong> and <strong>QChain Wallet (Android, internal testing)</strong>. They are for illustration of earlier demo interfaces; current real trading takes place in the QExchange Order Book. QChain is a public testnet. Click any screenshot to inspect it.</p>
           </div>
           <div class="filter-pills" role="group" aria-label="Filter App Screenshots">
             <button type="button" class="filter-btn active" data-filter="all">All Screens (6)</button>
@@ -630,9 +745,9 @@
               <img src="./assets/qexchange-qusdt-markets.png" alt="QExchange beta QUSDT Spot and Futures screenshot" loading="lazy" />
             </div>
             <figcaption>
-              <span class="shot-tag">QEXCHANGE BETA &bull; QUSDT</span>
-              <h4>QUSDT Markets</h4>
-              <p>Every Spot and Futures pair is quoted and settled in QUSDT. QExchange is a beta that uses demo funds.</p>
+              <span class="shot-tag">QEXCHANGE BETA &bull; EARLIER DEMO</span>
+              <h4>Earlier Demo Markets</h4>
+              <p>Earlier screenshot showing the former QUSDT demo balance. The current demo mode uses USDT (demo), and QUSDT is no longer used.</p>
             </figcaption>
           </figure>
 
@@ -689,10 +804,10 @@
               <span class="dl-ver">v2.10.0</span>
             </div>
             <h3>QExchange Beta</h3>
-            <p>Practise Spot &amp; Futures trading settled in <strong>QUSDT</strong>, using demo funds.</p>
+            <p>Trade real tokens on the order book, or practise with <strong>USDT (demo)</strong>.</p>
             <ul class="dl-specs">
-                <li>Demo funds only, not real money</li>
-                <li>Verified accounts receive a <strong>500 QUSDT</strong> Welcome Trading Bonus, usable only for trading</li>
+                <li>Real trades on the Order Book; demo funds are not real money</li>
+                <li>Verified accounts receive a <strong>500 USDT (demo)</strong> Welcome Trading Bonus, usable only for trading</li>
                 <li>View-only wallet connection shows real BNB and QCOIN balances</li>
             </ul>
             <div class="dl-actions">
@@ -743,21 +858,21 @@
 
             <div class="faq-item">
               <button type="button" class="faq-q" aria-expanded="false">
-                <span>How does QUSDT work on QExchange?</span>
+                <span>How do real and demo trading work on QExchange?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-a" hidden>
-                <p>Every Spot and Futures pair on QExchange is quoted and settled in <strong>QUSDT</strong>, and the QUSDT supply grows with demand. QExchange is a beta that uses demo funds, not real money.</p>
+                <p>The QExchange <strong>Order Book</strong> uses real tokens on BNB Smart Chain. Its pairs are QCOIN/USDT, QCN/USDT, QMEME/USDT and QCOIN/QCN. A separate demo mode uses <strong>USDT (demo)</strong>, which is not real money. QUSDT is no longer used; previous demo balances were moved 1:1 to USDT (demo).</p>
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-q" aria-expanded="false">
-                <span>How does the 500 QUSDT Welcome Trading Bonus work?</span>
+                <span>How does the 500 USDT (demo) Welcome Trading Bonus work?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
               <div class="faq-a" hidden>
-                <p>Verified QExchange accounts receive a <strong>500 QUSDT</strong> Welcome Trading Bonus, usable <strong>only for trading</strong>.</p>
+                <p>Verified QExchange accounts receive a <strong>500 USDT (demo)</strong> Welcome Trading Bonus, usable <strong>only for demo trading</strong>.</p>
               </div>
             </div>
 
@@ -810,7 +925,7 @@
               <small>QCOIN &bull; QCHAIN TESTNET &bull; QEXCHANGE BETA</small>
             </span>
           </div>
-          <p>QCOIN is a fixed-supply BEP-20 token on BNB Smart Chain. QChain is a public testnet, QChain Wallet is an Android app in internal testing, and QExchange is a beta that uses demo funds.</p>
+          <p>QCOIN, QCN and QMEME are fixed-supply BEP-20 tokens on BNB Smart Chain. QChain is a public testnet, QChain Wallet is an Android app in internal testing, and QExchange is a beta with a real on-chain order book and a separate demo mode.</p>
         </div>
 
         <div class="footer-col">
@@ -841,7 +956,7 @@
 
       <div class="footer-bottom">
         <span>&copy; 2026 QCOIN Chain &amp; QExchange. All rights reserved.</span>
-        <span>Built for global traders &bull; Universal QUSDT Settlement</span>
+        <span>Built for global traders &bull; BNB Smart Chain</span>
       </div>
     </div>
   </footer>
@@ -858,5 +973,6 @@
   <script src="./app.js?v=20261231-tokenomics"></script>
   <script src="./wallet.js"></script>
   <script src="./market.js?v=20261231" defer></script>
+  <script src="./coins.js?v=20261231-v3" defer></script>
 </body>
 </html>
