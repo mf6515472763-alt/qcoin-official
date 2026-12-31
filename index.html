@@ -11,6 +11,18 @@
   <link rel="apple-touch-icon" href="./assets/qcoin-logo.png" />
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./market-whitepaper.css?v=20261231" />
+  <style>
+    @media (min-width: 781px) and (max-width: 1199px) {
+      .nav-links, .nav-actions .btn { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .mobile-drawer { max-height: calc(100vh - 71px); overflow-y: auto; }
+    }
+    @media (min-width: 1200px) {
+      .nav-inner { gap: 12px; }
+      .nav-links { gap: 10px; }
+      .nav-links a { white-space: nowrap; font-size: .86rem; }
+    }
+  </style>
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true">
@@ -33,6 +45,7 @@
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#trade-qcoin">Trade QCOIN</a>
+        <a href="./how-to-buy.html">How to Buy</a>
         <a href="#architecture">Architecture</a>
         <a href="#tokenomics">Tokenomics</a>
         <a href="#compare">Compare</a>
@@ -55,6 +68,7 @@
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <div class="container mobile-drawer-inner">
         <a href="#trade-qcoin" class="drawer-link">Trade QCOIN</a>
+        <a href="./how-to-buy.html" class="drawer-link">How to Buy QCOIN (English / اردو)</a>
         <a href="#live-market" class="drawer-link">Live QCOIN Market</a>
         <a href="#architecture" class="drawer-link">5-Pillar Architecture</a>
         <a href="#tokenomics" class="drawer-link">Tokenomics &amp; Calculator</a>

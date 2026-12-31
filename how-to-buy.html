@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Buy QCOIN — QCOIN Official</title>
+  <meta name="description" content="How to buy QCOIN on BNB Smart Chain using MetaMask or Trust Wallet and PancakeSwap. A step-by-step guide in English and Urdu. Not financial advice." />
+  <meta name="theme-color" content="#07090d" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/qcoin-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="./assets/qcoin-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./market-whitepaper.css?v=20261231" />
+  <style>
+    .l-ur { display: none; }
+    html[lang="ur"] .l-en { display: none; }
+    html[lang="ur"] .l-ur { display: inline; }
+    .buy-page .doc-main { padding: 20px 12px 40px; }
+    .buy-page .doc-section { padding: 18px 15px; border-radius: 14px; scroll-margin-top: 150px; }
+    .buy-page .doc-section h2 { font-size: 1.2rem; }
+    .buy-page .doc-section h3 { margin-top: 16px; }
+    .buy-intro { color: #d5dce7; margin: 16px 0 0; }
+    .buy-list { margin: 12px 0; padding-inline-start: 22px; color: #d5dce7; }
+    .buy-actions { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 4px; }
+    .buy-page .buy-actions .btn, .buy-page .qcoin-wallet .btn {
+      display: inline-flex; width: 100%; min-height: 44px; white-space: normal;
+      text-align: center; text-decoration: none;
+    }
+    .buy-page .btn-primary { color: #080a0f; }
+    .buy-page .btn-outline { color: var(--gold-bright); }
+    .buy-note { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--border); border-inline-start: 3px solid var(--gold); border-radius: 10px; background: rgba(232,185,84,.07); color: #eef2f7; }
+    .buy-note-danger { border-color: rgba(255,107,122,.5); border-inline-start-color: var(--danger); background: rgba(255,107,122,.07); }
+    .buy-contract { margin: 14px 0; padding: 12px; background: rgba(7,9,13,.5); border: 1px solid var(--border); border-radius: 12px; }
+    .buy-contract .doc-label { display: block; color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+    .buy-page .buy-contract .doc-address { display: block; margin: 0 0 10px; padding: 4px 0; background: none; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88rem; user-select: all; }
+    .buy-copy-status { min-height: 0; margin: 8px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+    .buy-copy-status:empty { display: none; }
+    html[lang="ur"] .buy-copy-status { line-height: 2; }
+    .buy-page .doc-fact dd { color: #eef2f7; }
+    .buy-page .doc-nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    .buy-page .doc-toc { gap: 6px; }
+    .buy-page .doc-toc a { padding: 6px 11px; }
+    .pool-buy-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 4px; }
+    .pool-buy-nav p { margin: 0; }
+    .doc-section > .buy-links { margin-top: 12px; }
+    html[lang="ur"] .buy-page .btn { font-family: inherit; line-height: 2; }
+    html[lang="ur"] .buy-page .qcoin-wallet-status { font-family: inherit; line-height: 2; }
+    html[lang="ur"] .buy-page .doc-section h3 { margin-top: 16px; }
+    html[lang="ur"] .buy-page { direction: rtl; }
+    @media (min-width: 601px) {
+      .buy-page .doc-main { padding: 32px 20px 56px; }
+      .buy-page .doc-section { padding: 26px; border-radius: 18px; scroll-margin-top: 120px; }
+      .buy-page .doc-section h2 { font-size: 1.4rem; }
+      .buy-actions { flex-direction: row; flex-wrap: wrap; }
+      .buy-page .buy-actions .btn, .buy-page .qcoin-wallet .btn { width: auto; }
+      .buy-page .doc-fact { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 6px 16px; }
+    }
+    @media print { .buy-actions { display: none; } }
+  </style>
+</head>
+<body class="doc-body doc-page buy-page">
+  <div class="ambient-bg" aria-hidden="true"><div class="glow glow-gold"></div><div class="glow glow-emerald"></div></div>
+  <header class="navbar">
+    <div class="container doc-header">
+      <a href="./" class="brand" aria-label="QCOIN official home">
+        <span class="brand-mark" aria-hidden="true"><img src="./assets/qcoin-logo.png" alt="" width="34" height="34" /></span>
+        <span class="brand-text"><strong>QCOIN</strong><small>BNB SMART CHAIN</small></span>
+      </a>
+      <nav class="doc-nav" aria-label="Primary Navigation">
+        <a href="./"><span class="l-en">Home</span><span class="l-ur" lang="ur">ہوم</span></a>
+        <a href="./how-to-buy.html" aria-current="page"><span class="l-en">How to Buy</span><span class="l-ur" lang="ur">خریدنے کا طریقہ</span></a>
+        <a href="./#live-market"><span class="l-en">Live Market</span><span class="l-ur" lang="ur">لائیو مارکیٹ</span></a>
+        <a href="./pool.html"><span class="l-en">Pool details</span><span class="l-ur" lang="ur">پول کی تفصیل</span></a>
+        <a href="./whitepaper.html"><span class="l-en">Whitepaper</span><span class="l-ur" lang="ur">وائٹ پیپر</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="doc-main">
+
+    <div class="doc-title">
+      <img src="./assets/qcoin-logo-512.png" alt="QCOIN logo" width="64" height="64" />
+      <h1><span class="l-en">How to Buy QCOIN</span><span class="l-ur" lang="ur">QCOIN کیسے خریدیں</span></h1>
+    </div>
+    <p class="buy-intro"><span class="l-en">Follow these six steps to buy QCOIN, a BEP-20 token on BNB Smart Chain, on PancakeSwap.</span><span class="l-ur" lang="ur">PancakeSwap پر QCOIN خریدنے کے لیے ان چھ مراحل پر عمل کریں۔ QCOIN، BNB Smart Chain پر ایک BEP-20 ٹوکن ہے۔</span></p>
+    <div class="doc-controls">
+      <span class="doc-date"><span class="l-en">December 31, 2026</span><span class="l-ur" lang="ur">31 دسمبر 2026</span></span>
+      <div class="doc-lang" role="group" aria-label="Language / زبان">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="ur" lang="ur" aria-pressed="false">اردو</button>
+      </div>
+    </div>
+    <nav aria-label="Contents"><ul class="doc-toc">
+<li><a href="#step-1"><span class="l-en">1. Install a wallet</span><span class="l-ur" lang="ur">۱۔ والیٹ انسٹال کریں</span></a></li><li><a href="#step-2"><span class="l-en">2. BNB Smart Chain</span><span class="l-ur" lang="ur">۲۔ BNB Smart Chain</span></a></li><li><a href="#step-3"><span class="l-en">3. Get BNB and USDT</span><span class="l-ur" lang="ur">۳۔ BNB اور USDT حاصل کریں</span></a></li><li><a href="#step-4"><span class="l-en">4. Open PancakeSwap</span><span class="l-ur" lang="ur">۴۔ PancakeSwap کھولیں</span></a></li><li><a href="#step-5"><span class="l-en">5. Check and swap</span><span class="l-ur" lang="ur">۵۔ تصدیق اور تبادلہ</span></a></li><li><a href="#step-6"><span class="l-en">6. Add to wallet</span><span class="l-ur" lang="ur">۶۔ والیٹ میں شامل کریں</span></a></li></ul></nav>
+<section class="doc-section doc-risk" id="before-you-buy" aria-labelledby="before-you-buy-title"><h2 id="before-you-buy-title"><span class="l-en">Read before you buy</span><span class="l-ur" lang="ur">خریدنے سے پہلے پڑھیں</span></h2><p><span class="l-en"><strong>The liquidity pool is very small: about $32 in total liquidity as of December 31, 2026.</strong> Even small buys move the price a lot, and selling can lower it just as sharply. You may receive far less QCOIN than the displayed price suggests, or be unable to sell for a reasonable amount.</span><span class="l-ur" lang="ur"><strong>لیکویڈیٹی پول بہت چھوٹا ہے: 31 دسمبر 2026 کو اس میں کل لیکویڈیٹی تقریباً 32 ڈالر تھی۔</strong> چھوٹی خریداری بھی قیمت کو بہت زیادہ بدل دیتی ہے، اور فروخت کرنے سے قیمت اتنی ہی تیزی سے گر سکتی ہے۔ ہو سکتا ہے آپ کو دکھائی گئی قیمت کے حساب سے بہت کم QCOIN ملیں، یا آپ مناسب قیمت پر فروخت نہ کر سکیں۔</span></p><p><span class="l-en"><strong>Beware of fake tokens.</strong> Anyone can create a token with the same name and logo as QCOIN. Only use the contract address below on BNB Smart Chain, and check every character. Do not trust token addresses sent in private messages, ads or search results.</span><span class="l-ur" lang="ur"><strong>جعلی ٹوکنز سے ہوشیار رہیں۔</strong> کوئی بھی شخص اسی نام اور لوگو کے ساتھ ٹوکن بنا سکتا ہے۔ صرف BNB Smart Chain پر نیچے دیا گیا کنٹریکٹ ایڈریس استعمال کریں اور ہر حرف کی جانچ کریں۔ نجی پیغامات، اشتہارات یا سرچ کے نتائج میں ملنے والے ٹوکن ایڈریسز پر اعتماد نہ کریں۔</span></p><div class="buy-contract"><span class="doc-label"><span class="l-en">Official QCOIN contract (BEP-20)</span><span class="l-ur" lang="ur">QCOIN کا سرکاری کنٹریکٹ (BEP-20)</span></span><code class="doc-address" dir="ltr">0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5</code></div><p><span class="l-en">See the current liquidity in the</span><span class="l-ur" lang="ur">موجودہ لیکویڈیٹی دیکھنے کے لیے</span> <a href="./#live-market"><span class="l-en">live QCOIN market</span><span class="l-ur" lang="ur">لائیو QCOIN مارکیٹ</span></a><span class="l-en">.</span><span class="l-ur" lang="ur"> پر جائیں۔</span></p></section>
+<section class="doc-section" id="step-1" aria-labelledby="step-1-title"><h2 id="step-1-title"><span class="l-en">1. Install MetaMask or Trust Wallet</span><span class="l-ur" lang="ur">۱۔ MetaMask یا Trust Wallet انسٹال کریں</span></h2><p><span class="l-en">Download MetaMask or Trust Wallet from its official website, or from the official app store listing linked there. Create a new wallet or open an existing one.</span><span class="l-ur" lang="ur">MetaMask یا Trust Wallet کو اس کی سرکاری ویب سائٹ سے، یا وہاں موجود لنک کے ذریعے سرکاری ایپ اسٹور سے ڈاؤن لوڈ کریں۔ نیا والیٹ بنائیں یا اپنا موجودہ والیٹ کھولیں۔</span></p><div class="buy-actions"><a class="btn btn-outline" href="https://metamask.io/download/" target="_blank" rel="noopener noreferrer"><span class="l-en">Download MetaMask</span><span class="l-ur" lang="ur">MetaMask ڈاؤن لوڈ کریں</span></a><a class="btn btn-outline" href="https://trustwallet.com/download" target="_blank" rel="noopener noreferrer"><span class="l-en">Download Trust Wallet</span><span class="l-ur" lang="ur">Trust Wallet ڈاؤن لوڈ کریں</span></a></div><div class="buy-note buy-note-danger"><span class="l-en"><strong>Never share your seed phrase (secret recovery phrase) or private key.</strong> Write your seed phrase down and keep it offline. The QCOIN team, this website and the Telegram bot will never ask for it. Anyone who has it can take everything in your wallet.</span><span class="l-ur" lang="ur"><strong>اپنے سیڈ فریز (خفیہ ریکوری الفاظ) یا پرائیویٹ کی کبھی کسی کو نہ بتائیں۔</strong> سیڈ فریز کو کاغذ پر لکھ کر آف لائن محفوظ رکھیں۔ QCOIN ٹیم، یہ ویب سائٹ اور Telegram بوٹ کبھی آپ سے یہ معلومات نہیں مانگیں گے۔ جس کے پاس یہ ہوں وہ آپ کے والیٹ کی ہر چیز لے سکتا ہے۔</span></div></section>
+<section class="doc-section" id="step-2" aria-labelledby="step-2-title"><h2 id="step-2-title"><span class="l-en">2. Switch to BNB Smart Chain</span><span class="l-ur" lang="ur">۲۔ BNB Smart Chain پر سوئچ کریں</span></h2><ul class="buy-list"><li><span class="l-en"><strong>MetaMask:</strong> Open the network selector and choose <strong>BNB Smart Chain</strong> (also called BNB Smart Chain (BSC) or BNB Chain). If it is not listed, enable additional networks or add it as a custom network using the details below.</span><span class="l-ur" lang="ur"><strong>MetaMask:</strong> نیٹ ورک منتخب کرنے والا مینو کھولیں اور <strong>BNB Smart Chain</strong> منتخب کریں، جسے BSC یا BNB Chain بھی کہا جاتا ہے۔ اگر یہ موجود نہیں تو اضافی نیٹ ورکس فعال کریں، یا نیچے دی گئی تفصیلات کے ساتھ کسٹم نیٹ ورک شامل کریں۔</span></li><li><span class="l-en"><strong>Trust Wallet:</strong> BNB Smart Chain is already supported. Where a network choice appears, select BNB Smart Chain (BEP-20). Use the Trust Wallet app or its built-in browser to trade.</span><span class="l-ur" lang="ur"><strong>Trust Wallet:</strong> BNB Smart Chain پہلے سے دستیاب ہے۔ جہاں نیٹ ورک کا انتخاب ہو، وہاں BNB Smart Chain (BEP-20) منتخب کریں۔ ٹریڈنگ کے لیے Trust Wallet ایپ یا اس کے اندر موجود براؤزر استعمال کریں۔</span></li></ul><dl class="doc-facts">
+<div class="doc-fact"><dt><span class="l-en">Network name</span><span class="l-ur" lang="ur">نیٹ ورک کا نام</span></dt><dd><bdi dir="ltr">BNB Smart Chain</bdi></dd></div>
+<div class="doc-fact"><dt><span class="l-en">Chain ID</span><span class="l-ur" lang="ur">چین آئی ڈی</span></dt><dd><bdi dir="ltr">56</bdi></dd></div>
+<div class="doc-fact"><dt><span class="l-en">Currency symbol</span><span class="l-ur" lang="ur">کرنسی کی علامت</span></dt><dd><bdi dir="ltr">BNB</bdi></dd></div>
+<div class="doc-fact"><dt>RPC URL</dt><dd><code class="doc-address" dir="ltr">https://bsc-dataseed.bnbchain.org</code></dd></div>
+<div class="doc-fact"><dt><span class="l-en">Block explorer</span><span class="l-ur" lang="ur">بلاک ایکسپلورر</span></dt><dd><bdi dir="ltr">https://bscscan.com</bdi></dd></div>
+</dl><p><span class="l-en">QCOIN on BNB Smart Chain is separate from the QChain testnet. Do not choose Ethereum, TRON, Solana or QChain for this purchase.</span><span class="l-ur" lang="ur">BNB Smart Chain پر موجود QCOIN، QChain کے ٹیسٹ نیٹ سے الگ ہے۔ اس خریداری کے لیے Ethereum، TRON، Solana یا QChain منتخب نہ کریں۔</span></p></section>
+<section class="doc-section" id="step-3" aria-labelledby="step-3-title"><h2 id="step-3-title"><span class="l-en">3. Get BNB for gas and USDT (BEP-20)</span><span class="l-ur" lang="ur">۳۔ گیس کے لیے BNB اور USDT (BEP-20) حاصل کریں</span></h2><p><span class="l-en">You need <strong>BNB</strong> to pay network fees (gas) and <strong>USDT on BEP-20</strong> to swap for QCOIN. For example, you can buy both on Binance.</span><span class="l-ur" lang="ur">نیٹ ورک فیس (گیس) ادا کرنے کے لیے <strong>BNB</strong> اور QCOIN کے تبادلے کے لیے <strong>BEP-20 پر USDT</strong> درکار ہے۔ مثال کے طور پر آپ دونوں Binance سے خرید سکتے ہیں۔</span></p><ol class="buy-list"><li><span class="l-en">In your wallet, open Receive for a token on BNB Smart Chain and copy your wallet address. It starts with <bdi dir="ltr">0x</bdi>.</span><span class="l-ur" lang="ur">اپنے والیٹ میں BNB Smart Chain کے کسی ٹوکن کا Receive صفحہ کھولیں اور والیٹ ایڈریس کاپی کریں۔ یہ ایڈریس <bdi dir="ltr">0x</bdi> سے شروع ہوتا ہے۔</span></li><li><span class="l-en">On Binance, choose Withdraw, then Send Crypto, and select BNB or USDT. Paste <strong>your own wallet address</strong> as the recipient.</span><span class="l-ur" lang="ur">Binance پر Withdraw منتخب کریں، پھر کرپٹو بھیجنے کا اختیار چنیں اور BNB یا USDT منتخب کریں۔ وصول کنندہ کے خانے میں <strong>اپنے والیٹ کا ایڈریس</strong> پیسٹ کریں۔</span></li><li><span class="l-en">For the withdrawal network, select <strong>BNB Smart Chain (BEP20)</strong>. Do not send funds to the QCOIN contract address; only send them to your wallet.</span><span class="l-ur" lang="ur">رقم بھیجنے کے نیٹ ورک کے طور پر <strong>BNB Smart Chain (BEP20)</strong> منتخب کریں۔ رقم QCOIN کے کنٹریکٹ ایڈریس پر نہ بھیجیں؛ صرف اپنے والیٹ میں بھیجیں۔</span></li><li><span class="l-en">Consider sending a small test amount first. Wait until the funds appear in your wallet. Every withdrawal has its own fee.</span><span class="l-ur" lang="ur">بہتر ہے کہ پہلے آزمائش کے طور پر تھوڑی رقم بھیجیں۔ والیٹ میں رقم نظر آنے کا انتظار کریں۔ ہر بار رقم نکالنے پر الگ فیس لگتی ہے۔</span></li></ol><div class="buy-note buy-note-danger"><span class="l-en"><strong>Using the wrong network can permanently lose your funds.</strong> Keep some BNB in your wallet after buying, because you will also need it to sell or transfer QCOIN later. Use real USDT; the demo QUSDT in QExchange cannot be used in this pool.</span><span class="l-ur" lang="ur"><strong>غلط نیٹ ورک استعمال کرنے سے رقم ہمیشہ کے لیے ضائع ہو سکتی ہے۔</strong> خریدنے کے بعد بھی والیٹ میں کچھ BNB رکھیں، کیونکہ بعد میں QCOIN فروخت یا منتقل کرنے کے لیے بھی اس کی ضرورت ہوگی۔ حقیقی USDT استعمال کریں؛ QExchange کے ڈیمو QUSDT اس پول میں استعمال نہیں ہو سکتے۔</span></div><div class="buy-actions"><a class="btn btn-outline" href="https://www.binance.com/" target="_blank" rel="noopener noreferrer"><span class="l-en">Open Binance</span><span class="l-ur" lang="ur">Binance کھولیں</span></a></div></section>
+<section class="doc-section" id="step-4" aria-labelledby="step-4-title"><h2 id="step-4-title"><span class="l-en">4. Open PancakeSwap</span><span class="l-ur" lang="ur">۴۔ PancakeSwap کھولیں</span></h2><p><span class="l-en">The button below opens PancakeSwap on BNB Smart Chain with USDT as the token you pay and QCOIN as the token you receive. Check that the website address is <bdi dir="ltr">pancakeswap.finance</bdi>.</span><span class="l-ur" lang="ur">نیچے دیا گیا بٹن BNB Smart Chain پر PancakeSwap کھولتا ہے۔ اس میں ادائیگی کے لیے USDT اور وصول کرنے کے لیے QCOIN منتخب ہوتا ہے۔ یقینی بنائیں کہ ویب سائٹ کا ایڈریس <bdi dir="ltr">pancakeswap.finance</bdi> ہے۔</span></p><div class="buy-actions"><a class="btn btn-primary" href="https://pancakeswap.finance/swap?chain=bsc&amp;inputCurrency=0x55d398326f99059fF775485246999027B3197955&amp;outputCurrency=0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5" target="_blank" rel="noopener noreferrer"><span class="l-en">Open USDT to QCOIN on PancakeSwap</span><span class="l-ur" lang="ur">PancakeSwap پر USDT سے QCOIN خریدیں</span></a></div><div style="height:12px" aria-hidden="true"></div><p><span class="l-en">On a phone, it is usually easiest to copy this link and open it in the browser inside MetaMask or Trust Wallet. Connect your wallet and approve the connection. Connecting your wallet only shares its public address; it should never require your seed phrase.</span><span class="l-ur" lang="ur">موبائل فون پر عموماً یہ لنک کاپی کرکے MetaMask یا Trust Wallet کے اندر موجود براؤزر میں کھولنا آسان ہوتا ہے۔ اپنا والیٹ کنیکٹ کریں اور کنکشن کی منظوری دیں۔ والیٹ کنیکٹ کرنے سے صرف اس کا عوامی ایڈریس شیئر ہوتا ہے؛ اس کے لیے آپ کا سیڈ فریز کبھی درکار نہیں ہوتا۔</span></p></section>
+<section class="doc-section" id="step-5" aria-labelledby="step-5-title"><h2 id="step-5-title"><span class="l-en">5. Check the contract, set slippage and swap</span><span class="l-ur" lang="ur">۵۔ کنٹریکٹ کی جانچ کریں، سلپیج سیٹ کریں اور تبادلہ کریں</span></h2><p><span class="l-en">Compare the contract of the token you will receive with the official QCOIN contract. If PancakeSwap does not show QCOIN, open the token selection list for the receiving token and paste this address.</span><span class="l-ur" lang="ur">آپ کو جو ٹوکن ملے گا اس کے کنٹریکٹ کا سرکاری QCOIN کنٹریکٹ سے موازنہ کریں۔ اگر PancakeSwap پر QCOIN نظر نہ آئے تو وصول ہونے والے ٹوکن کی فہرست کھولیں اور یہ ایڈریس پیسٹ کریں۔</span></p><div class="buy-contract">
+<span class="doc-label"><span class="l-en">Official QCOIN contract (BEP-20)</span><span class="l-ur" lang="ur">QCOIN کا سرکاری کنٹریکٹ (BEP-20)</span></span>
+<code class="doc-address" dir="ltr" id="qcoin-contract">0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5</code>
+<div class="buy-actions"><button type="button" class="btn btn-outline" id="copy-contract"><span class="l-en">Copy contract address</span><span class="l-ur" lang="ur">کنٹریکٹ ایڈریس کاپی کریں</span></button></div>
+<div class="buy-copy-status" id="copy-status" role="status" aria-live="polite"></div>
+</div><ol class="buy-list"><li><span class="l-en"><strong>Import the token.</strong> PancakeSwap may warn that this token is not in its default list. Accept the import warning only if the full address matches the one above. If even one character differs, stop.</span><span class="l-ur" lang="ur"><strong>ٹوکن امپورٹ کریں۔</strong> ہو سکتا ہے PancakeSwap وارننگ دکھائے کہ یہ ٹوکن اس کی ڈیفالٹ فہرست میں نہیں ہے۔ امپورٹ کی وارننگ صرف اسی صورت میں قبول کریں جب پورا ایڈریس اوپر دیے گئے ایڈریس سے ملتا ہو۔ ایک حرف بھی مختلف ہو تو رک جائیں۔</span></li><li><span class="l-en"><strong>Enter a very small amount of USDT.</strong> Review the estimated QCOIN, the minimum received and the price impact. Price impact is the price change caused by your own trade. Reducing your amount reduces price impact; increasing slippage does not.</span><span class="l-ur" lang="ur"><strong>USDT کی بہت کم مقدار درج کریں۔</strong> متوقع QCOIN، کم از کم ملنے والی مقدار اور قیمت پر پڑنے والا اثر (price impact) دیکھیں۔ Price impact وہ تبدیلی ہے جو آپ کی اپنی ٹریڈ قیمت میں لاتی ہے۔ کم رقم لینے سے یہ اثر کم ہوتا ہے؛ سلپیج بڑھانے سے کم نہیں ہوتا۔</span></li><li><span class="l-en"><strong>Set slippage.</strong> Slippage tolerance is the difference you will accept between the quoted amount and the amount you finally receive. Open the swap settings (usually a gear icon) and start with Auto. If the transaction fails, you can try a custom value such as 1%, or reduce your amount.</span><span class="l-ur" lang="ur"><strong>سلپیج سیٹ کریں۔</strong> سلپیج کی حد وہ فرق ہے جو آپ ابتدائی تخمینی مقدار اور آخرکار ملنے والی مقدار کے درمیان قبول کرتے ہیں۔ تبادلے کی ترتیبات (عموماً گیئر کی علامت) کھولیں اور Auto سے شروع کریں۔ اگر ٹرانزیکشن ناکام ہو جائے تو آپ خود 1% جیسی حد مقرر کرکے دیکھ سکتے ہیں، یا اپنی رقم کم کر سکتے ہیں۔</span></li><li><span class="l-en"><strong>Approve USDT.</strong> For your first swap, PancakeSwap may ask you to approve USDT spending. Approve only the amount you intend to use if your wallet lets you set a limit, and wait for the approval to confirm.</span><span class="l-ur" lang="ur"><strong>USDT کی منظوری دیں۔</strong> پہلے تبادلے میں PancakeSwap آپ سے USDT استعمال کرنے کی منظوری مانگ سکتا ہے۔ اگر آپ کا والیٹ حد مقرر کرنے کی سہولت دے تو صرف اتنی مقدار کی منظوری دیں جتنی آپ استعمال کرنا چاہتے ہیں، اور منظوری کی تصدیق کا انتظار کریں۔</span></li><li><span class="l-en"><strong>Swap.</strong> Check the network, token address and amounts once more, then press Swap and confirm in your wallet. Wait for the transaction to be confirmed on BscScan.</span><span class="l-ur" lang="ur"><strong>تبادلہ کریں۔</strong> نیٹ ورک، ٹوکن ایڈریس اور مقدار ایک بار پھر چیک کریں، پھر Swap دبائیں اور اپنے والیٹ میں تصدیق کریں۔ BscScan پر ٹرانزیکشن کی تصدیق کا انتظار کریں۔</span></li></ol><h3><span class="l-en">Why adjust slippage in a very small pool?</span><span class="l-ur" lang="ur">بہت چھوٹے پول میں سلپیج کی ترتیب کیوں ضروری ہے؟</span></h3><p><span class="l-en">In a pool with about $32 of liquidity, even a very small trade by someone else between your quote and your confirmation can change the price. If your slippage tolerance is too low, the swap fails, and you can still lose the BNB spent on gas. If it is too high, you may receive much less than expected, and other traders may take advantage of your transaction. Use the lowest setting that works, and skip the trade if the price impact looks too high. QCOIN charges no token tax, so you do not need extra slippage for a tax.</span><span class="l-ur" lang="ur">تقریباً 32 ڈالر لیکویڈیٹی والے پول میں، آپ کو قیمت دکھائے جانے اور ٹرانزیکشن کی تصدیق کے درمیان کسی دوسرے شخص کی بہت چھوٹی ٹریڈ بھی قیمت بدل سکتی ہے۔ اگر سلپیج کی حد بہت کم ہو تو تبادلہ ناکام ہو جاتا ہے، اور گیس پر خرچ ہونے والا BNB پھر بھی ضائع ہو سکتا ہے۔ اگر حد بہت زیادہ ہو تو آپ کو توقع سے بہت کم ٹوکن مل سکتے ہیں، اور دوسرے ٹریڈرز آپ کی ٹرانزیکشن سے فائدہ اٹھا سکتے ہیں۔ کام کرنے والی سب سے کم حد استعمال کریں، اور اگر قیمت پر اثر بہت زیادہ لگے تو ٹریڈ نہ کریں۔ QCOIN کوئی ٹوکن ٹیکس نہیں لیتا، اس لیے ٹیکس کی وجہ سے اضافی سلپیج کی ضرورت نہیں۔</span></p></section>
+<section class="doc-section" id="step-6" aria-labelledby="step-6-title"><h2 id="step-6-title"><span class="l-en">6. Add QCOIN to your wallet</span><span class="l-ur" lang="ur">۶۔ QCOIN کو اپنے والیٹ میں شامل کریں</span></h2><p><span class="l-en">Adding QCOIN to your wallet lets you see your balance. This does not create a transaction or cost gas. On a phone, the button may open the QCOIN website inside MetaMask, where you can press it again.</span><span class="l-ur" lang="ur">QCOIN کو والیٹ میں شامل کرنے سے آپ اپنا بیلنس دیکھ سکتے ہیں۔ اس سے کوئی ٹرانزیکشن نہیں ہوتی اور نہ ہی گیس خرچ ہوتی ہے۔ موبائل فون پر یہ بٹن MetaMask کے اندر QCOIN ویب سائٹ کھول سکتا ہے، جہاں آپ اسے دوبارہ دبا سکتے ہیں۔</span></p><div class="qcoin-wallet" data-qcoin-wallet>
+              <img class="qcoin-wallet-logo" src="./assets/qcoin-logo-512.png" alt="QCOIN logo" width="56" height="56" loading="lazy" />
+              <div class="qcoin-wallet-body">
+                <button class="btn btn-outline" type="button" data-qcoin-add>Add QCOIN to MetaMask</button>
+                <a class="btn btn-outline" data-qcoin-mobile href="https://metamask.app.link/dapp/mf6515472763-alt.github.io/qcoin-official/" hidden>Add QCOIN to MetaMask</a>
+                <p class="qcoin-wallet-status" data-qcoin-status role="status" aria-live="polite"></p>
+              </div>
+            </div><div style="height:12px" aria-hidden="true"></div><h3><span class="l-en">Add QCOIN manually in Trust Wallet or MetaMask</span><span class="l-ur" lang="ur">Trust Wallet یا MetaMask میں QCOIN خود شامل کریں</span></h3><p><span class="l-en">Choose the option to add or import a custom token. Select BNB Smart Chain (BEP-20), paste the official contract address, and use symbol <bdi dir="ltr">QCOIN</bdi> and <bdi dir="ltr">18</bdi> decimals. The QCOIN icon may not appear in some wallets yet; the contract address and balance are what matter.</span><span class="l-ur" lang="ur">کسٹم ٹوکن شامل یا امپورٹ کرنے کا اختیار منتخب کریں۔ BNB Smart Chain (BEP-20) چنیں، سرکاری کنٹریکٹ ایڈریس پیسٹ کریں، علامت <bdi dir="ltr">QCOIN</bdi> اور ڈیسیملز <bdi dir="ltr">18</bdi> درج کریں۔ کچھ والیٹس میں QCOIN کا آئیکن ابھی نظر نہیں آ سکتا؛ اہم چیز کنٹریکٹ ایڈریس اور بیلنس ہے۔</span></p><h3><span class="l-en">If you want to sell later</span><span class="l-ur" lang="ur">اگر آپ بعد میں فروخت کرنا چاہیں</span></h3><p><span class="l-en">Open the same PancakeSwap link and switch the two tokens to swap QCOIN back to USDT. Selling needs BNB for gas and is subject to the same price impact and slippage.</span><span class="l-ur" lang="ur">وہی PancakeSwap لنک کھولیں اور دونوں ٹوکنز آپس میں بدل کر QCOIN کو دوبارہ USDT میں تبدیل کریں۔ فروخت کے لیے بھی گیس کے طور پر BNB درکار ہوتا ہے، اور قیمت پر اثر اور سلپیج اسی طرح لاگو ہوتے ہیں۔</span></p></section>
+<section class="doc-section" id="official-links" aria-labelledby="official-links-title"><h2 id="official-links-title"><span class="l-en">Official links</span><span class="l-ur" lang="ur">سرکاری لنکس</span></h2><p><span class="l-en">The liquidity for the QCOIN/USDT pool is locked in PinkLock until December 31, 2027 (lock ID <bdi dir="ltr">2136112</bdi>). The lock does not protect the price or prevent ہولڈرز from selling.</span><span class="l-ur" lang="ur">QCOIN/USDT پول کی لیکویڈیٹی 31 دسمبر 2027 تک PinkLock میں لاک ہے (لاک آئی ڈی <bdi dir="ltr">2136112</bdi>)۔ یہ لاک قیمت کی حفاظت نہیں کرتا اور نہ ہی ہولڈرز کو فروخت کرنے سے روکتا ہے۔</span></p><div class="buy-actions"><a class="btn btn-outline" href="https://bscscan.com/token/0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5" target="_blank" rel="noopener noreferrer"><span class="l-en">QCOIN token on BscScan</span><span class="l-ur" lang="ur">BscScan پر QCOIN ٹوکن</span></a><a class="btn btn-outline" href="https://bscscan.com/tx/0x050c96fc0021eaf8aca3a243c1df5a9acfb1326bc00a0bf4336f62932184c58d" target="_blank" rel="noopener noreferrer"><span class="l-en">Liquidity lock: PinkLock #2136112</span><span class="l-ur" lang="ur">لیکویڈیٹی لاک: PinkLock #2136112</span></a><a class="btn btn-outline" href="https://t.me/QCoinofficialBot" target="_blank" rel="noopener noreferrer"><span class="l-en">Telegram bot: @QCoinofficialBot</span><span class="l-ur" lang="ur">Telegram بوٹ: @QCoinofficialBot</span></a><a class="btn btn-outline" href="./whitepaper.html"><span class="l-en">Read the whitepaper</span><span class="l-ur" lang="ur">وائٹ پیپر پڑھیں</span></a></div></section>
+<section class="doc-section doc-risk" id="disclaimer" aria-labelledby="disclaimer-title"><h2 id="disclaimer-title"><span class="l-en">Risk disclaimer — do your own research (DYOR)</span><span class="l-ur" lang="ur">خطرات سے متعلق اعلان — خود تحقیق کریں (DYOR)</span></h2><p><span class="l-en">This guide is for general information only. It is not financial, investment, legal or tax advice. <strong>No price, return or profit is promised.</strong> QCOIN is a new, high-risk cryptocurrency, and you could lose all of the money you spend on it. Most of the supply is held by the creator.</span><span class="l-ur" lang="ur">یہ رہنما صرف عمومی معلومات کے لیے ہے۔ یہ مالی، سرمایہ کاری، قانونی یا ٹیکس سے متعلق مشورہ نہیں ہے۔ <strong>کسی قیمت، منافع یا فائدے کا وعدہ نہیں کیا جاتا۔</strong> QCOIN ایک نئی اور زیادہ خطرے والی کرپٹو کرنسی ہے، اور آپ اس پر خرچ کی گئی پوری رقم کھو سکتے ہیں۔ زیادہ تر سپلائی اس ٹوکن کے بنانے والے کے پاس ہے۔</span></p><p><span class="l-en">Do your own research before making any decision and check the laws where you live. Only use money you can afford to lose entirely. Blockchain transactions cannot usually be reversed. MetaMask, Trust Wallet, Binance and PancakeSwap are independent services, and their screens may change.</span><span class="l-ur" lang="ur">کوئی بھی فیصلہ کرنے سے پہلے خود تحقیق کریں اور اپنے علاقے کے قوانین دیکھیں۔ صرف وہی رقم استعمال کریں جسے پوری طرح کھو دینا آپ برداشت کر سکیں۔ بلاک چین کی ٹرانزیکشنز عموماً واپس نہیں کی جا سکتیں۔ MetaMask، Trust Wallet، Binance اور PancakeSwap خود مختار خدمات ہیں، اور ان کی اسکرینز تبدیل ہو سکتی ہیں۔</span></p></section>
+  </main>
+  <footer class="footer" dir="ltr" lang="en">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+          <img src="./assets/qcoin-logo.png" alt="" width="30" height="30" style="display:block" />
+        </span>
+            <span class="brand-text">
+              <strong>QCOIN ECOSYSTEM</strong>
+              <small>QCOIN CHAIN v2.4.0 &bull; QEXCHANGE v2.8.0</small>
+            </span>
+          </div>
+          <p>The all-in-one Post-Quantum Layer-1 blockchain and universal QUSDT trading exchange built for speed, zero-gas payments, real-world assets, and AI-powered trading.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ecosystem</h4>
+          <a href="https://qexchange.onrender.com" target="_blank" rel="noopener noreferrer">QExchange Web App</a>
+          <a href="https://qchain-node.onrender.com" target="_blank" rel="noopener noreferrer">QChain Explorer &amp; Wallet</a>
+          <a href="./#tokenomics">Tokenomics &amp; Calculator</a>
+          <a href="./#whitepaper">Whitepaper v2.0</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="./#architecture">5-Pillar Architecture</a>
+          <a href="./#compare">Network Fee Comparison</a>
+          <a href="./#roadmap">2026&ndash;2027 Roadmap</a>
+          <a href="./#downloads">Android Apps</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Trust</h4>
+          <a href="https://mf6515472763-alt.github.io/qexchange-privacy-policy/" target="_blank" rel="noopener noreferrer">QExchange Privacy Policy</a>
+          <a href="https://mf6515472763-alt.github.io/qchain-privacy-policy/" target="_blank" rel="noopener noreferrer">QChain Wallet Privacy Policy</a>
+          <a href="./#faq">Security &amp; Compliance FAQ</a>
+          <a href="mailto:mf6515472763@gmail.com">Official contact: mf6515472763@gmail.com</a>
+          <a href="https://x.com/muhamma38372877" target="_blank" rel="noopener noreferrer">Official X: @muhamma38372877</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 QCOIN Chain &amp; QExchange. All rights reserved.</span>
+        <span>Built for global traders &bull; Universal QUSDT Settlement</span>
+      </div>
+    </div>
+  </footer>
+  <script src="./wallet.js"></script>
+  <script src="./how-to-buy.js?v=20261231"></script>
+</body>
+</html>
