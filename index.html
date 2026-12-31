@@ -41,6 +41,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#trade-qcoin">Trade QCOIN</a>
         <a href="#architecture">Architecture</a>
         <a href="#tokenomics">Tokenomics</a>
         <a href="#compare">Compare</a>
@@ -62,6 +63,7 @@
     <!-- Mobile Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <div class="container mobile-drawer-inner">
+        <a href="#trade-qcoin" class="drawer-link">Trade QCOIN</a>
         <a href="#architecture" class="drawer-link">5-Pillar Architecture</a>
         <a href="#tokenomics" class="drawer-link">Tokenomics &amp; Calculator</a>
         <a href="#compare" class="drawer-link">Fee &amp; Feature Matrix</a>
@@ -85,7 +87,7 @@
           <div class="hero-copy">
             <div class="eyebrow">
               <span class="live-dot" aria-hidden="true"></span>
-              <span>MAINNET LIVE &bull; QCOIN CHAIN v2.4.0 &amp; QEXCHANGE v2.8.0</span>
+              <span>QCOIN LIVE ON BNB SMART CHAIN &bull; QCHAIN PUBLIC TESTNET &bull; QEXCHANGE BETA</span>
             </div>
 
             <h1>QCOIN Chain &amp; QExchange &mdash; The All-in-One <span class="text-gold">Post-Quantum Layer-1</span> &amp; Universal <span class="text-gold">QUSDT</span> Exchange</h1>
@@ -121,32 +123,33 @@
           <div class="hero-visual">
             <div class="telemetry-card">
               <div class="telemetry-head">
-                <span class="telemetry-title">Live Ecosystem Telemetry</span>
-                <span class="badge badge-live">OPERATIONAL</span>
+                <span class="telemetry-title">Ecosystem Status</span>
+                <span class="badge badge-live">TESTNET / BETA</span>
               </div>
 
               <div class="telemetry-grid">
                 <div class="metric-box">
-                  <span class="metric-label">Mainnet Block Height</span>
-                  <strong class="metric-val" id="liveBlockHeight">#4,812,940</strong>
-                  <span class="metric-sub">0.4s PoS-PQ Finality</span>
+                  <span class="metric-label">QCOIN Token (BEP-20)</span>
+                  <strong class="metric-val text-gold">Live on BNB Smart Chain</strong>
+                  <span class="metric-sub">Source verified &bull; <a class="text-link" href="https://bscscan.com/token/0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5" target="_blank" rel="noopener noreferrer">View on BscScan</a></span>
                 </div>
                 <div class="metric-box">
-                  <span class="metric-label">Network Throughput</span>
-                  <strong class="metric-val" id="liveTps">18,420 TPS</strong>
-                  <span class="metric-sub">Peak Capacity: 100K TPS</span>
+                  <span class="metric-label">QChain Network</span>
+                  <strong class="metric-val">Public Testnet</strong>
+                  <span class="metric-sub">Mainnet not launched</span>
                 </div>
                 <div class="metric-box">
-                  <span class="metric-label">QUSDT Peg &amp; Backing</span>
-                  <strong class="metric-val text-emerald">$1.0000</strong>
-                  <span class="metric-sub">100% 1:1 Elastic Reserve</span>
+                  <span class="metric-label">QExchange</span>
+                  <strong class="metric-val">Beta Preview</strong>
+                  <span class="metric-sub">Demo funds, not real money</span>
                 </div>
                 <div class="metric-box">
                   <span class="metric-label">Verified Trader Bonus</span>
                   <strong class="metric-val text-gold">500 QUSDT</strong>
-                  <span class="metric-sub">Spot &amp; Futures Ready</span>
+                  <span class="metric-sub">Trading only, beta</span>
                 </div>
               </div>
+              <p class="metric-sub" style="margin-top:10px">Status summary only. This card does not show live network statistics.</p>
 
               <div class="hero-preview-frame">
                 <img src="./assets/qexchange-qusdt-markets.png" alt="QExchange v2.8.0 Universal QUSDT Markets Interface" loading="eager" />
@@ -156,6 +159,41 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Trade QCOIN (PancakeSwap v2 QCOIN/USDT) -->
+    <section class="section" id="trade-qcoin">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">QCOIN ON BNB SMART CHAIN</span>
+          <h2>Trade QCOIN</h2>
+          <p>QCOIN is a BEP-20 token live on BNB Smart Chain (BSC). It is separate from the QChain network, which is currently a public testnet.</p>
+        </div>
+        <div class="telemetry-card" style="max-width:860px;margin:0 auto">
+          <div class="telemetry-grid">
+            <div class="metric-box">
+              <span class="metric-label">QCOIN Contract (BEP-20)</span>
+              <strong class="metric-val mono" style="font-size:14px;overflow-wrap:anywhere">0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5</strong>
+              <span class="metric-sub">100,000,000 fixed supply &bull; <a class="text-link" href="https://bscscan.com/token/0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5#code" target="_blank" rel="noopener noreferrer">Verified source on BscScan</a></span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">PancakeSwap v2 Pool</span>
+              <strong class="metric-val">QCOIN / USDT</strong>
+              <span class="metric-sub mono" style="overflow-wrap:anywhere"><a class="text-link" href="https://bscscan.com/address/0xf6D91C1E73f2F9124eA636B3EeCE4BBA8e672ED9" target="_blank" rel="noopener noreferrer">0xf6D91C1E73f2F9124eA636B3EeCE4BBA8e672ED9</a></span>
+            </div>
+          </div>
+          <div class="hero-cta" style="margin-top:16px">
+            <a class="btn btn-primary btn-lg" href="https://pancakeswap.finance/swap?chain=bsc&amp;inputCurrency=0x55d398326f99059fF775485246999027B3197955&amp;outputCurrency=0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5" target="_blank" rel="noopener noreferrer">Swap QCOIN / USDT on PancakeSwap <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-outline btn-lg" href="./pool.html">Pool details</a>
+          </div>
+          <ul style="margin:16px 0 0;padding-left:18px;line-height:1.7">
+            <li>This is a <strong>small pool</strong>, and its <strong>liquidity is not locked</strong>. Even small trades can move the price a lot.</li>
+            <li><strong>Safety:</strong> only use the contract address <code>0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5</code> on BNB Smart Chain (BEP-20). Check every character, because copycat tokens can use the same name. Never share your seed phrase or private key.</li>
+            <li>Crypto trading is risky and you can lose money. <strong>Not financial advice.</strong> Do your own research.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -179,7 +217,7 @@
             </div>
             <div class="pillar-tag">PILLAR 01</div>
             <h3>DeFi AMM &amp; Yield Pools</h3>
-            <p>Zero-gas instant AMM swaps across <strong>QCOIN</strong>, <strong>QCN</strong>, <strong>QUSDT</strong>, <strong>qBTC</strong>, and <strong>qETH</strong> with deep concentrated pools earning 18%&ndash;42% APR and 1-tap harvest.</p>
+            <p>Zero-gas instant AMM swaps across <strong>QCOIN</strong>, <strong>QCN</strong>, <strong>QUSDT</strong>, <strong>qBTC</strong>, and <strong>qETH</strong> with 1-tap harvest.</p>
             <ul class="pillar-list">
               <li>0.00 QCN swap execution in Proton Mode</li>
               <li>Cross-Chain Quantum Bridge (BSC, ETH, SOL, ARB)</li>
@@ -198,8 +236,8 @@
             <h3>RWA Vault (Gold, T-Bills &amp; Real Estate)</h3>
             <p>Fractional on-chain access to institutional real-world assets with 24/7 liquidity, transparent reserves, and automated yield distribution directly into your QChain wallet.</p>
             <ul class="pillar-list">
-              <li><strong>qXAU</strong> Tokenized Gold &amp; <strong>qTBILL</strong> US Treasuries (5.25% APY)</li>
-              <li><strong>qPROP</strong> Dubai &amp; London Real Estate (8.90% APY)</li>
+              <li><strong>qXAU</strong> Tokenized Gold &amp; <strong>qTBILL</strong> US Treasuries</li>
+              <li><strong>qPROP</strong> Dubai &amp; London Real Estate</li>
               <li><strong>qIPO</strong> Pre-IPO Tech Basket with instant QUSDT redeem</li>
             </ul>
           </article>
@@ -229,7 +267,7 @@
             </div>
             <div class="pillar-tag">PILLAR 04</div>
             <h3>AI Compute &amp; Autonomous Agents</h3>
-            <p>Stake into decentralized GPU compute clusters earning 24%&ndash;31% APY and deploy autonomous on-chain AI agents for arbitrage, RWA auto-compounding, and trade signals.</p>
+            <p>Stake into decentralized GPU compute clusters and deploy autonomous on-chain AI agents for arbitrage, RWA auto-compounding, and trade signals.</p>
             <ul class="pillar-list">
               <li>1-Tap AI Trade Signals (Entry, TP &amp; SL) on QExchange</li>
               <li>Live Spot/Futures Grid &amp; Smart DCA Algo Bots</li>
@@ -311,11 +349,11 @@
             <div class="calc-group">
               <label for="calcAsset">Select Pool / Asset</label>
               <select id="calcAsset" class="calc-select">
-                <option value="QCOIN" data-apr="24.0">QCOIN Staking &amp; Easy Earn — 24.0% APR</option>
-                <option value="QCN" data-apr="21.5">QCN Validator Delegation — 21.5% APR</option>
-                <option value="QUSDT" data-apr="14.5">QUSDT Flexible Easy Earn — 14.5% APR</option>
-                <option value="AIGPU" data-apr="31.0">AI GPU Compute Cluster — 31.0% APY</option>
-                <option value="RWA" data-apr="8.9">RWA Real Estate Vault (qPROP) — 8.9% APY</option>
+                <option value="QCOIN" data-apr="24.0">QCOIN Staking &amp; Easy Earn (illustrative)</option>
+                <option value="QCN" data-apr="21.5">QCN Validator Delegation (illustrative)</option>
+                <option value="QUSDT" data-apr="14.5">QUSDT Flexible Easy Earn (illustrative)</option>
+                <option value="AIGPU" data-apr="31.0">AI GPU Compute Cluster (illustrative)</option>
+                <option value="RWA" data-apr="8.9">RWA Real Estate Vault (qPROP) (illustrative)</option>
               </select>
             </div>
 
@@ -510,8 +548,8 @@
               <h3>4. RWA Vault &amp; Decentralized AI Compute Economy</h3>
               <p>Beyond crypto-native liquidity, QChain embeds two high-growth real-yield sectors natively inside the wallet:</p>
               <ul>
-                <li><strong>RWA Vault:</strong> Fractionalized exposure to Gold (<code>qXAU</code>), US Treasury Bills (<code>qTBILL</code>, 5.25% APY), Dubai &amp; London Real Estate (<code>qPROP</code>, 8.90% APY), and Pre-IPO Tech Baskets (<code>qIPO</code>) with instant QUSDT settlement.</li>
-                <li><strong>AI Compute &amp; Autonomous Agents:</strong> Stakers supply capital to decentralized GPU clusters (24%&ndash;31% APY) powering QExchange&rsquo;s 1-Tap AI Trade Signals, Grid/DCA Algo Bots, and on-chain Quantum Arbitrage &amp; Risk Guard agents.</li>
+                <li><strong>RWA Vault:</strong> Fractionalized exposure to Gold (<code>qXAU</code>), US Treasury Bills (<code>qTBILL</code>), Dubai &amp; London Real Estate (<code>qPROP</code>), and Pre-IPO Tech Baskets (<code>qIPO</code>) with instant QUSDT settlement.</li>
+                <li><strong>AI Compute &amp; Autonomous Agents:</strong> Stakers supply capital to decentralized GPU clusters powering QExchange&rsquo;s 1-Tap AI Trade Signals, Grid/DCA Algo Bots, and on-chain Quantum Arbitrage &amp; Risk Guard agents.</li>
               </ul>
             </article>
 
@@ -540,9 +578,11 @@
                 <span class="road-q">Q4 2026</span>
                 <span class="badge badge-live">LIVE NOW</span>
               </div>
-              <h3>All-in-One Mainnet &amp; Universal QUSDT</h3>
+              <h3>QCOIN on BNB Smart Chain, QChain Testnet &amp; QExchange Beta</h3>
               <ul>
-                <li>QChain v2.4.0: 11 native coins, ML-DSA-65 PQC, ZK-Privacy Shield &amp; Smart Contract Studio</li>
+                <li>QCOIN BEP-20 token deployed on BNB Smart Chain, source verified (Dec 29)</li>
+                <li>First PancakeSwap v2 QCOIN/USDT pool opened (Dec 31)</li>
+                <li>QChain v2.4.0 public testnet: 11 native coins, ML-DSA-65 PQC, ZK-Privacy Shield &amp; Smart Contract Studio</li>
                 <li>QExchange v2.8.0: 544+ QUSDT Spot &amp; Futures pairs, Simple/Pro Mode, Algo Bots &amp; AI Signals</li>
                 <li>1-Tap QExchange &harr; QChain $0.00 Instant Sync &amp; Signed Android APKs</li>
               </ul>
@@ -556,7 +596,7 @@
               <h3>Global App Stores &amp; Institutional Liquidity</h3>
               <ul>
                 <li>Google Play Store &amp; iOS App Store public rollout</li>
-                <li>PancakeSwap &amp; Tier-1 CEX QCOIN / QUSDT liquidity pools</li>
+                <li>Grow real QCOIN trading activity and community around the PancakeSwap pool</li>
                 <li>Expanded Pakistan, UAE &amp; MENA instant P2P fiat rails</li>
               </ul>
             </div>
@@ -569,7 +609,7 @@
               <h3>RWA Expansion &amp; White-Label Broker Network</h3>
               <ul>
                 <li>50+ tokenized global equities, sovereign T-Bills &amp; real estate vaults</li>
-                <li>100+ partner sub-exchanges live on QExchange Broker Portal</li>
+                <li>White-label broker portal tools for QExchange</li>
                 <li>Hardware cold-wallet SDK &amp; institutional custodian APIs</li>
               </ul>
             </div>
@@ -683,7 +723,7 @@
               <span class="dl-ver">v2.8.0</span>
             </div>
             <h3>QExchange Mobile &amp; Web</h3>
-            <p>Trade 544+ universal <strong>QUSDT</strong> Spot &amp; Futures pairs, run Grid/DCA bots, claim 1-tap AI Signals, and earn up to 24% APR with Easy Earn.</p>
+            <p>Trade 544+ universal <strong>QUSDT</strong> Spot &amp; Futures pairs, run Grid/DCA bots, claim 1-tap AI Signals.</p>
             <ul class="dl-specs">
               <li>Verified traders receive <strong>500 QUSDT</strong> trading bonus</li>
               <li>1-tap QChain Zero-Fee Instant Sync built in</li>
@@ -705,7 +745,7 @@
             <ul class="dl-specs">
               <li>NIST <strong>ML-DSA-65</strong> Post-Quantum keypair protection</li>
               <li>Multi-Sig (2-of-3 / 3-of-5), Cold-Vault &amp; Guardians</li>
-              <li>Live Mainnet Validator Explorer &amp; Quantum Bridge</li>
+              <li>Public Testnet Validator Explorer &amp; Quantum Bridge</li>
             </ul>
             <div class="dl-actions">
               <a class="btn btn-primary" href="https://qchain-node.onrender.com" target="_blank" rel="noopener noreferrer">Open QChain Explorer</a>
