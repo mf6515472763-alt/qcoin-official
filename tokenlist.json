@@ -1,0 +1,25 @@
+{
+  "name": "QCOIN Official",
+  "timestamp": "2026-12-31T12:27:38Z",
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "keywords": [
+    "QCOIN",
+    "BNB",
+    "BSC"
+  ],
+  "logoURI": "https://mf6515472763-alt.github.io/qcoin-official/assets/qcoin-logo.png",
+  "tokens": [
+    {
+      "chainId": 56,
+      "address": "0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5",
+      "name": "QCoin",
+      "symbol": "QCOIN",
+      "decimals": 18,
+      "logoURI": "https://mf6515472763-alt.github.io/qcoin-official/assets/qcoin-logo.png"
+    }
+  ]
+}

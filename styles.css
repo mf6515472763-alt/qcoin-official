@@ -1567,3 +1567,18 @@ input[type="range"] {
     color: #222222 !important;
   }
 }
+
+/* QCOIN logo and MetaMask token button */
+.qcoin-wallet { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.qcoin-wallet-logo { width: 56px; height: 56px; flex: 0 0 auto; display: block; }
+.qcoin-wallet-body { min-width: 0; flex: 1; }
+.qcoin-wallet [hidden] { display: none !important; }
+.qcoin-wallet button:disabled { opacity: .65; cursor: wait; }
+.qcoin-wallet-status { margin: 0; color: #98a4b8; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.qcoin-wallet-status:not(:empty) { margin-top: 8px; }
+.qcoin-pool-title { display: flex; align-items: center; gap: 14px; margin: 12px 0 8px; }
+.qcoin-pool-title img { width: 64px; height: 64px; flex: 0 0 auto; }
+.qcoin-pool-title h1 { margin: 0; }
+@media print {
+  .qcoin-wallet { display: none; }
+}

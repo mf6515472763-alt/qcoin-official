@@ -6,7 +6,9 @@
   <title>QCOIN Chain &amp; QExchange — Post-Quantum Layer-1 &amp; Universal QUSDT Exchange</title>
   <meta name="description" content="Official launch site for QCOIN Chain v2.4.0 and QExchange v2.8.0 — $0.00 Proton zero-gas transfers, 0.4s finality, ML-DSA-65 post-quantum security, ZK-Privacy Shield, and 544+ universal QUSDT Spot &amp; Futures pairs." />
   <meta name="theme-color" content="#07090d" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23e8b954'/%3E%3Ccircle cx='17.5' cy='17.5' r='8.5' fill='none' stroke='%2307090d' stroke-width='3.2'/%3E%3Cpath d='M21 21L27 27' stroke='%2307090d' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/qcoin-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="./assets/qcoin-logo.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -20,19 +22,7 @@
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="QCOIN Chain and QExchange Home">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
-            <rect width="36" height="36" rx="10" fill="url(#qGrad)"/>
-            <circle cx="17.5" cy="17.5" r="8.5" stroke="#07090d" stroke-width="3.2"/>
-            <path d="M21 21L27 27" stroke="#07090d" stroke-width="3.2" stroke-linecap="round"/>
-            <circle cx="17.5" cy="17.5" r="2.6" fill="#07090d"/>
-            <defs>
-              <linearGradient id="qGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#f7d57a"/>
-                <stop offset="0.55" stop-color="#d9a441"/>
-                <stop offset="1" stop-color="#9b6d1f"/>
-              </linearGradient>
-            </defs>
-          </svg>
+          <img src="./assets/qcoin-logo.png" alt="" width="34" height="34" style="display:block" />
         </span>
         <span class="brand-text">
           <strong>QCOIN</strong>
@@ -189,8 +179,16 @@
             <a class="btn btn-primary btn-lg" href="https://pancakeswap.finance/swap?chain=bsc&amp;inputCurrency=0x55d398326f99059fF775485246999027B3197955&amp;outputCurrency=0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5" target="_blank" rel="noopener noreferrer">Swap QCOIN / USDT on PancakeSwap <span aria-hidden="true">&rarr;</span></a>
             <a class="btn btn-outline btn-lg" href="./pool.html">Pool details</a>
           </div>
+          <div class="qcoin-wallet" data-qcoin-wallet>
+              <img class="qcoin-wallet-logo" src="./assets/qcoin-logo-512.png" alt="QCOIN logo" width="56" height="56" loading="lazy" />
+              <div class="qcoin-wallet-body">
+                <button class="btn btn-outline" type="button" data-qcoin-add>Add QCOIN to MetaMask</button>
+                <a class="btn btn-outline" data-qcoin-mobile href="https://metamask.app.link/dapp/mf6515472763-alt.github.io/qcoin-official/" hidden>Add QCOIN to MetaMask</a>
+                <p class="qcoin-wallet-status" data-qcoin-status role="status" aria-live="polite"></p>
+              </div>
+            </div>
           <ul style="margin:16px 0 0;padding-left:18px;line-height:1.7">
-            <li>This is a <strong>small pool</strong>, and its <strong>liquidity is not locked</strong>. Even small trades can move the price a lot.</li>
+            <li>This is a <strong>small pool</strong>, and its <strong>liquidity is locked until Dec 31, 2027</strong> (<a href="https://bscscan.com/tx/0x050c96fc0021eaf8aca3a243c1df5a9acfb1326bc00a0bf4336f62932184c58d" target="_blank" rel="noopener">PinkSale lock #2136112</a>). Even small trades can move the price a lot.</li>
             <li><strong>Safety:</strong> only use the contract address <code>0x3902139EC6f793E2c3Cba332f7099530E2F3F3c5</code> on BNB Smart Chain (BEP-20). Check every character, because copycat tokens can use the same name. Never share your seed phrase or private key.</li>
             <li>Crypto trading is risky and you can lose money. <strong>Not financial advice.</strong> Do your own research.</li>
           </ul>
@@ -826,12 +824,8 @@
         <div class="footer-brand">
           <div class="brand">
             <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="30" height="30" fill="none">
-                <rect width="36" height="36" rx="9" fill="#d9a441"/>
-                <circle cx="17.5" cy="17.5" r="8" stroke="#07090d" stroke-width="3"/>
-                <path d="M21 21L26.5 26.5" stroke="#07090d" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </span>
+          <img src="./assets/qcoin-logo.png" alt="" width="30" height="30" style="display:block" />
+        </span>
             <span class="brand-text">
               <strong>QCOIN ECOSYSTEM</strong>
               <small>QCOIN CHAIN v2.4.0 &bull; QEXCHANGE v2.8.0</small>
@@ -881,5 +875,6 @@
   </div>
 
   <script src="./app.js"></script>
+  <script src="./wallet.js"></script>
 </body>
 </html>
